@@ -1,4 +1,4 @@
-/* ═══ терминал: загрузка, цвета, кнопки, команды, разворот на весь экран ═══ */
+/* ═══ терминал: PowerShell-прогресс, длинная загрузка, цвета, кнопки, команды ═══ */
 (function () {
     const FILES = {
         main: 'index.html',
@@ -10,9 +10,18 @@
     };
     const SPIN = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
     const CAT_ART = ' /\\_/\\\n( o.o )\n /| |\\';
+    const CANCEL = {cancelled: true};
+    const VERBOSE = [
+        'VERBOSE: Loading module "Portfolio.Core"…',
+        'VERBOSE: Resolving dependency graph…',
+        'VERBOSE: Reading cached profile (UTF-8)…',
+        'VERBOSE: Pipeline: CRT / phosphor / scanlines',
+        'VERBOSE: Objects returned: 38',
+        'VERBOSE: Culture ru-RU applied.'
+    ];
     const hist = [];
     let hIdx = 0, open = false, busy = false, greeted = false, tabIdx = 0, tabBase = '';
-    let maxed = false;
+    let maxed = false, cancelFlag = false, activePsp = null;
     try {
         maxed = localStorage.getItem('v_termmax') === '1';
     } catch (e) {
@@ -25,7 +34,7 @@
     win.setAttribute('aria-label', 'Терминал портфолио');
     win.innerHTML =
         '<div class="term-head"><span class="term-title">PS portfolio&gt;</span>' +
-        '<span class="term-hint">нажми команду ниже · Tab — дополнить · ↑↓ — история · Esc — закрыть</span>' +
+        '<span class="term-hint">нажми команду ниже · Tab — дополнить · ↑↓ — история · Ctrl+C — прервать · Esc — закрыть</span>' +
         '<button class="term-hbtn term-max" aria-label="Развернуть терминал">[⤢]</button>' +
         '<button class="term-hbtn term-x" aria-label="Закрыть терминал">[x]</button></div>' +
         '<div class="term-log"></div>' +
@@ -142,30 +151,154 @@
         scroll();
     }
 
-    async function task(label, ms) {
-        const d = print('', 't-load');
-        let i = 0;
-        const t = setInterval(() => {
-            d.textContent = SPIN[i++ % SPIN.length] + ' ' + label + '…';
-            scroll();
-        }, 80);
+    function checkCancel() {
+        if (cancelFlag) throw CANCEL;
+    }
+
+    async function beat(ms) {
+        checkCancel();
         await sleep(RM ? 0 : ms);
-        clearInterval(t);
-        d.className = 't-out t-ok';
-        d.textContent = '✓ ' + label + ' — готово за ' + (ms / 1000).toFixed(1) + ' с';
+        checkCancel();
+    }
+
+    /* ── PowerShell Write-Progress ── */
+    function barCols() {
+        const fs = parseFloat(getComputedStyle(log).fontSize) || 13.5;
+        return Math.max(18, Math.min(72, Math.floor((log.clientWidth - 34) / (fs * 0.6))));
+    }
+
+    function eta(ms) {
+        const s = Math.max(0, Math.ceil(ms / 1000));
+        const p = n => String(n).padStart(2, '0');
+        return 'Remaining: ' + p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60);
+    }
+
+    function easeProgress(p) {
+        let v;
+        if (p < .2) v = p * 1.6;
+        else if (p < .5) v = .32 + (p - .2) * .9;
+        else if (p < .72) v = .59 + (p - .5) * .35;
+        else v = .667 + (p - .72) * 1.19;
+        return Math.max(0, Math.min(1, v));
+    }
+
+    function makePsp(activity, status) {
+        const el = document.createElement('div');
+        el.className = 't-psp';
+        el.innerHTML =
+            '<div class="psp-act"></div>' +
+            '<div class="psp-status"><span class="psp-spin"></span><span class="psp-txt"></span></div>' +
+            '<div class="psp-bar">[<span class="psp-fill"></span><span class="psp-rest"></span>]</div>' +
+            '<div class="psp-meta"><span class="psp-pct">0%</span><span class="psp-eta"></span></div>';
+        log.appendChild(el);
+        scroll();
+        const act = el.querySelector('.psp-act');
+        const spin = el.querySelector('.psp-spin');
+        const txt = el.querySelector('.psp-txt');
+        const fill = el.querySelector('.psp-fill');
+        const rest = el.querySelector('.psp-rest');
+        const pct = el.querySelector('.psp-pct');
+        const etaEl = el.querySelector('.psp-eta');
+        act.textContent = activity;
+        txt.textContent = status;
+        let cols = barCols(), lastFrac = 0, lastRemain = 0, si = 0;
+
+        function paint() {
+            const n = Math.round(lastFrac * cols);
+            fill.textContent = 'o'.repeat(n);
+            rest.textContent = '░'.repeat(Math.max(0, cols - n));
+            pct.textContent = Math.round(lastFrac * 100) + '%';
+            etaEl.textContent = eta(lastRemain);
+            spin.textContent = SPIN[si++ % SPIN.length];
+        }
+
+        paint();
+        return {
+            el,
+            set(frac, remain) {
+                lastFrac = frac;
+                lastRemain = remain;
+                paint();
+            },
+            status(t) {
+                txt.textContent = t;
+            },
+            resize() {
+                cols = barCols();
+                paint();
+            },
+            remove() {
+                el.remove();
+            }
+        };
+    }
+
+    addEventListener('resize', () => {
+        if (activePsp) activePsp.resize();
+    });
+
+    function verboseBefore(el, text) {
+        const d = document.createElement('div');
+        d.className = 't-out t-verbose';
+        d.textContent = text;
+        log.insertBefore(d, el);
         scroll();
     }
 
-    async function typePrint(txt, cls) {
+    async function task(label, ms, activity, stages) {
+        checkCancel();
+        if (RM) {
+            print('✓ ' + label + ' — готово за 0.0 с', 't-ok');
+            return;
+        }
+        const psp = makePsp(activity, stages[0]);
+        activePsp = psp;
+        const pool = VERBOSE.slice().sort(() => Math.random() - .5);
+        const marks = [.16, .48, .78];
+        let vi = 0;
+        const t0 = performance.now();
+        try {
+            await new Promise((resolve, reject) => {
+                const iv = setInterval(() => {
+                    if (cancelFlag) {
+                        clearInterval(iv);
+                        reject(CANCEL);
+                        return;
+                    }
+                    const el = performance.now() - t0;
+                    const p = Math.min(1, el / ms);
+                    psp.set(easeProgress(p), ms - el);
+                    psp.status(stages[Math.min(stages.length - 1, Math.floor(p * stages.length))]);
+                    if (vi < marks.length && p >= marks[vi]) {
+                        verboseBefore(psp.el, pool[vi % pool.length]);
+                        vi++;
+                    }
+                    if (p >= 1) {
+                        clearInterval(iv);
+                        resolve();
+                    }
+                }, 90);
+            });
+        } finally {
+            psp.remove();
+            activePsp = null;
+        }
+        print('✓ ' + label + ' — готово за ' + (ms / 1000).toFixed(1) + ' с', 't-ok');
+        await beat(180);
+    }
+
+    async function typePrint(txt, cls, speed) {
+        checkCancel();
         const d = print('', cls);
         const cur = document.createElement('span');
         cur.className = 't-cursor';
         cur.textContent = '_';
         d.appendChild(cur);
         for (const ch of txt) {
+            checkCancel();
             cur.insertAdjacentText('beforebegin', ch);
             scroll();
-            await sleep(RM ? 0 : 14);
+            await sleep(RM ? 0 : (speed || 14));
         }
         cur.remove();
     }
@@ -189,14 +322,17 @@
     const CMD = {
         about: {
             desc: 'обо мне', run: async () => {
-                await task('обо мне', 300);
+                await task('обо мне', 2200, 'Get-Content .\\about.java', ['Подключение к профилю', 'Чтение about.java', 'Форматирование вывода']);
                 kv('имя', CONTENT.name);
+                await beat(120);
                 kv('роль', CONTENT.role, 'teal');
+                await beat(120);
                 kv('опыт', CONTENT.about.experience);
+                await beat(120);
                 kv('вуз', CONTENT.about.education);
-                print('');
-                print(CONTENT.about.text);
-                print('');
+                await beat(220);
+                await typePrint(CONTENT.about.text, '', 5);
+                await beat(200);
                 kv('сейчас', CONTENT.about.now, 'gold');
                 actions([
                     ['открыть страницу About', () => go('about.html')],
@@ -206,12 +342,13 @@
         },
         skills: {
             desc: 'навыки', run: async () => {
-                await task('навыки', 400);
-                ['advanced', 'mid', 'basic'].forEach(lv => {
+                await task('навыки', 2600, 'Get-Skill -GroupBy Level', ['Загрузка дерева навыков', 'Сортировка по уровням', 'Отрисовка шкал']);
+                for (const lv of ['advanced', 'mid', 'basic']) {
                     const ids = CONTENT.skillOrder.filter(id => CONTENT.skills[id].level === lv);
                     print('');
                     print(LEVELS[lv].dir + '  // ' + LEVELS[lv].ru + ' · ' + ids.length, 't-head');
-                    ids.slice(0, 8).forEach(id => {
+                    for (const id of ids.slice(0, 8)) {
+                        checkCancel();
                         const s = CONTENT.skills[id];
                         const d = document.createElement('div');
                         d.className = 't-kv';
@@ -228,23 +365,27 @@
                         c.textContent = ' ' + s.pct + '%';
                         d.append(a, b, c);
                         log.appendChild(d);
-                    });
+                        scroll();
+                        await sleep(RM ? 0 : 55);
+                    }
                     if (ids.length > 8) print('  …ещё ' + (ids.length - 8) + ' на странице Skills', 't-dim');
-                });
-                scroll();
+                    await beat(200);
+                }
                 actions([['открыть страницу Skills', () => go('skills.html')]]);
             }
         },
         projects: {
             desc: 'проекты', run: async () => {
-                await task('проекты', 300);
-                CONTENT.projects.forEach(p => {
+                await task('проекты', 2400, 'Get-ChildItem ~\\projects', ['Сканирование каталога', 'Чтение манифестов', 'Сборка карточек']);
+                for (const p of CONTENT.projects) {
                     print('');
                     print('~/projects/' + p.name + '  [' + p.status + ']', 't-head');
-                    print(p.desc);
+                    await beat(140);
+                    await typePrint(p.desc, '', 4);
                     kv('стек', p.stack.join(', '), 'teal');
                     kv('repo', p.repo);
-                });
+                    await beat(220);
+                }
                 actions([
                     ['открыть страницу Projects', () => go('projects.html')],
                     ['открыть GitHub', () => window.open('https://' + CONTENT.contacts.github, '_blank', 'noopener')]
@@ -253,11 +394,14 @@
         },
         contacts: {
             desc: 'контакты', run: async () => {
-                await task('контакты', 400);
+                await task('контакты', 2000, 'Get-ContactCard', ['Проверка каналов', 'Загрузка условий', 'Форматирование']);
                 kv('email', CONTENT.contacts.email, 'teal');
+                await beat(140);
                 if (CONTENT.contacts.telegram) kv('telegram', CONTENT.contacts.telegram, 'teal');
                 kv('github', CONTENT.contacts.github, 'teal');
+                await beat(160);
                 kv('локация', CONTENT.job.location);
+                await beat(140);
                 kv('формат', CONTENT.job.format);
                 actions([
                     ['написать письмо', mailto],
@@ -268,7 +412,7 @@
         },
         resume: {
             desc: 'скачать резюме', run: async () => {
-                await task('резюме', 200);
+                await task('резюме', 1900, 'Export-Resume -Format txt', ['Сбор данных', 'Сборка документа', 'Запись файла']);
                 downloadResume();
                 print('vladimir_resume.txt — сохранён в загрузки', 't-ok');
                 actions([['скачать ещё раз', () => downloadResume(), 'gold']]);
@@ -276,7 +420,7 @@
         },
         coffee: {
             desc: 'сварить кофе', run: async () => {
-                await task('кофе', 500);
+                await task('кофе', 2800, 'Start-Brew -Strength strong', ['Нагрев воды', 'Помол зерна', 'Экстракция']);
                 brew();
                 print('☕ кофе готов. продуктивность +10%', 't-ok');
                 kv('brew.count', String(+localStorage.getItem('v_coffee') || 0), 'gold');
@@ -285,10 +429,11 @@
         },
         cat: {
             desc: 'позвать кота', run: async () => {
-                await task('кот', 250);
+                await task('кот', 1700, 'Invoke-Cat -Pet', ['Поиск кота', 'Кот сопротивляется', 'Кот сдался']);
                 const el = $('acat') || $('cat');
                 if (el) el.click();
                 print(CAT_ART, 't-ok');
+                await beat(160);
                 print('mrrp. кот пришёл и требует внимания');
                 kv('pet.count', String(+localStorage.getItem('v_pet') || 0), 'gold');
                 actions([['позвать ещё', () => run('cat')]]);
@@ -296,9 +441,11 @@
         },
         hire: {
             desc: 'предложить работу', run: async () => {
-                await task('проверка прав', 300);
+                await task('проверка прав', 2400, 'Test-Permission -Role recruiter', ['Проверка прав', 'Валидация оффера', 'Выдача доступа']);
                 print('ACCESS GRANTED', 't-huge');
-                print(CONTENT.short + ' открыт к предложениям: ' + CONTENT.contacts.email);
+                await beat(260);
+                await typePrint(CONTENT.short + ' открыт к предложениям: ' + CONTENT.contacts.email, '', 10);
+                await beat(160);
                 kv('формат', CONTENT.job.format);
                 kv('локация', CONTENT.job.location);
                 actions([
@@ -309,9 +456,14 @@
         },
         help: {
             desc: 'помощь', run: async () => {
+                await task('справка', 900, 'Get-Help portfolio', ['Загрузка справки']);
                 print('команды (можно нажимать кнопки внизу):');
-                Object.keys(CMD).forEach(k => print('  ' + k.padEnd(10, ' ') + ' — ' + CMD[k].desc, 't-dim'));
-                print('Tab — дополнить · ↑↓ — история · ~ или Esc — закрыть · [⤢] — на весь экран', 't-dim');
+                for (const k of Object.keys(CMD)) {
+                    checkCancel();
+                    print('  ' + k.padEnd(10, ' ') + ' — ' + CMD[k].desc, 't-dim');
+                    await sleep(RM ? 0 : 40);
+                }
+                print('Tab — дополнить · ↑↓ — история · Ctrl+C — прервать · ~ или Esc — закрыть · [⤢] — на весь экран', 't-dim');
             }
         },
         clear: {
@@ -321,6 +473,7 @@
         },
         whoami: {
             desc: 'кто я', hidden: true, run: async () => {
+                await task('профиль', 1200, 'Get-Identity', ['Чтение профиля']);
                 print(CONTENT.name + ' — ' + CONTENT.role);
                 print(CONTENT.about.experience);
                 kv('сейчас', CONTENT.about.now, 'gold');
@@ -328,6 +481,7 @@
         },
         ls: {
             desc: 'список страниц', hidden: true, run: async () => {
+                await task('каталог', 1000, 'Get-ChildItem .\\', ['Чтение каталога']);
                 print(Object.values(FILES).join('  '));
             }
         },
@@ -338,12 +492,14 @@
                     print('usage: open main|about|skills|projects|contacts|konami', 't-err');
                     return;
                 }
+                await task('канал ' + arg, 1200, 'Switch-Channel -Name ' + arg, ['Подготовка канала', 'Синхронизация']);
                 print('открываю ' + arg + '…', 't-ok');
                 setTimeout(() => go(f), 320);
             }
         },
         god: {
             desc: 'god mode', hidden: true, run: async () => {
+                await task('проверка ключа', 1500, 'Test-GodMode', ['Проверка ключа']);
                 if (localStorage.getItem('v_god') === '1') {
                     print('god mode: ON', 't-ok');
                     if (typeof runMatrix === 'function' && !RM) runMatrix();
@@ -356,7 +512,7 @@
             }
         }
     };
-    const ALIAS = {pet: 'cat', 'обо': 'about', контакты: 'contacts', 简历: 'resume'};
+    const ALIAS = {pet: 'cat', 'обо': 'about', контакты: 'contacts'};
 
     Object.keys(CMD).filter(k => !CMD[k].hidden).forEach(k => {
         const b = document.createElement('button');
@@ -379,6 +535,7 @@
             localStorage.setItem('v_termmax', v ? '1' : '0');
         } catch (e) {
         }
+        if (activePsp) activePsp.resize();
         scroll();
     }
 
@@ -404,6 +561,9 @@
             }
             setTimeout(() => input.focus(), RM ? 0 : 300);
         } else {
+            if (busy) {
+                cancelFlag = true;
+            }
             if (RM) {
                 win.hidden = true;
                 win.classList.remove('on');
@@ -433,22 +593,40 @@
             return;
         }
         if (busy && c !== 'clear') {
-            print('подожди, выполняется предыдущая команда…', 't-dim');
+            print('подожди, выполняется предыдущая команда… (Ctrl+C — прервать)', 't-dim');
             return;
         }
         busy = true;
+        cancelFlag = false;
         win.classList.add('busy');
         try {
             await entry.run(parts[1]);
         } catch (err) {
-            print('сбой команды: ' + c, 't-err');
+            if (err === CANCEL) {
+                if (activePsp) {
+                    activePsp.remove();
+                    activePsp = null;
+                }
+                print('^C', 't-err');
+                print('Прервано пользователем.', 't-err');
+            } else {
+                print('сбой команды: ' + c, 't-err');
+            }
         }
         busy = false;
+        cancelFlag = false;
         win.classList.remove('busy');
         scroll();
     }
 
     input.addEventListener('keydown', e => {
+        if (e.ctrlKey && (e.key === 'c' || e.key === 'C')) {
+            if (busy) {
+                e.preventDefault();
+                cancelFlag = true;
+            }
+            return;
+        }
         if (e.key === 'Enter') {
             run(input.value);
             input.value = '';
@@ -487,6 +665,11 @@
         if (e.repeat) return;
         const tag = e.target.tagName;
         if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && e.target !== input) return;
+        if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && open && busy) {
+            e.preventDefault();
+            cancelFlag = true;
+            return;
+        }
         if (e.key === '~' || e.key === '`' || e.key === 'Ё' || e.key === 'ё') {
             e.preventDefault();
             setOpen(!open);
