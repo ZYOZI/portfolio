@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacts — Vladimir</title>
-    <meta name="description" content="Contacts — Vladimir, Java Developer">
+    <meta name="description" content="Контакты Владимира Золотова, Java Developer">
     <link rel="icon"
           href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +47,12 @@
     </div>
     <div class="panel contacts-panel">
         <div style="margin-bottom:16px"><span class="cm">$</span> ping vladimir --all<br><span
-                class="st-green">pong!</span> <span class="muted">3 канала на связи:</span></div>
+                class="st-green">pong!</span> <span class="muted" id="chCount">каналы связи:</span></div>
         <div id="contactRows"></div>
+    </div>
+    <div class="panel contacts-panel reveal">
+        <div style="margin-bottom:12px"><span class="cm">$</span> cat conditions.txt</div>
+        <div id="jobRows"></div>
     </div>
     <div class="panel contacts-panel reveal">
         <div><span class="cm">$</span> send --message</div>
@@ -102,8 +106,8 @@
 
 <script src="js/content.js"></script>
 <script src="js/core.js"></script>
-<script src="js/contacts.js"></script>
 <script src="js/terminal.js"></script>
 <script src="js/cat.js"></script>
+<script src="js/contacts.js"></script>
 </body>
 </html>

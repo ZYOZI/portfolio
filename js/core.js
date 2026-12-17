@@ -4,6 +4,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAGE = document.body.dataset.page;
 const PAGE_FILES = ['index.html', 'about.html', 'skills.html', 'projects.html', 'contacts.html', 'konami.html'];
+const PAGE_RU = ['главная', 'обо мне', 'навыки', 'проекты', 'контакты', 'секрет'];
 let baseTitle = document.title;
 
 function measure() {
@@ -121,6 +122,83 @@ if ($('coffeePre')) {
     if (!RM) setInterval(drawSteam, 450);
 }
 
+/* ═══ переход «канал NN · имя»: затемнение + прогресс ═══ */
+const veil = document.createElement('div');
+veil.className = 'chan-veil';
+veil.innerHTML = '<div class="chan-box"><div class="chan-label"></div><div class="chan-bar"><i></i></div></div>';
+document.body.appendChild(veil);
+const veilLabel = veil.querySelector('.chan-label');
+
+function chanIndex(file) {
+    return Math.max(0, PAGE_FILES.indexOf(file));
+}
+
+function chanText(file) {
+    const i = chanIndex(file);
+    return '> канал 0' + (i + 1) + ' · ' + PAGE_RU[i];
+}
+
+let navigating = false;
+
+function navTo(href) {
+    if (RM) {
+        location.href = href;
+        return;
+    }
+    if (navigating) return;
+    navigating = true;
+    const file = href.split('/').pop() || 'index.html';
+    try {
+        sessionStorage.setItem('v_nav', file);
+    } catch (e) {
+    }
+    veilLabel.textContent = chanText(file);
+    veil.classList.remove('lite', 'done', 'snap');
+    veil.classList.add('on');
+    requestAnimationFrame(() => veil.classList.add('fill'));
+    setTimeout(() => {
+        location.href = href;
+    }, 860);
+}
+
+document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-nav]');
+    if (!a) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || a.target === '_blank') return;
+    e.preventDefault();
+    navTo(href);
+});
+(function channelIn() {
+    const file = location.pathname.split('/').pop() || 'index.html';
+    let dest = null;
+    try {
+        dest = sessionStorage.getItem('v_nav');
+        sessionStorage.removeItem('v_nav');
+    } catch (e) {
+    }
+    if (dest && !RM) {
+        veilLabel.textContent = chanText(file);
+        veil.classList.add('snap', 'on', 'done');
+        requestAnimationFrame(() => {
+            veil.classList.remove('snap');
+            setTimeout(() => veil.classList.remove('on'), 300);
+            setTimeout(() => veil.classList.remove('done', 'fill'), 760);
+        });
+    } else if (!RM) {
+        veilLabel.textContent = chanText(file);
+        veil.classList.add('lite');
+        setTimeout(() => {
+            veil.classList.add('on', 'fill');
+            setTimeout(() => {
+                veil.classList.remove('on');
+                setTimeout(() => veil.classList.remove('lite', 'fill', 'done'), 500);
+            }, 1100);
+        }, 1200);
+    }
+})();
+
 /* загрузка: один раз за сессию */
 const SEGS = 22;
 (function initBoot() {
@@ -212,82 +290,6 @@ $('godBadge').addEventListener('click', () => {
 });
 if (PAGE !== 'main') $('secind').hidden = true;
 
-/* ═══ CRT-переход между страницами (замедленный) ═══ */
-const fx = document.createElement('div');
-fx.className = 'crtfx';
-fx.innerHTML = '<div class="crtfx-static"></div><div class="crtfx-roll"></div><div class="crtfx-line"></div>';
-document.body.appendChild(fx);
-
-const osd = document.createElement('div');
-osd.className = 'chan-osd';
-document.body.appendChild(osd);
-let osdT;
-
-function showOSD(text, ms) {
-    osd.textContent = text;
-    osd.classList.add('on');
-    clearTimeout(osdT);
-    osdT = setTimeout(() => osd.classList.remove('on'), ms);
-}
-
-function chanNum(file) {
-    return Math.max(0, PAGE_FILES.indexOf(file)) + 1;
-}
-
-let navigating = false;
-
-function navTo(href) {
-    if (RM) {
-        location.href = href;
-        return;
-    }
-    if (navigating) return;
-    navigating = true;
-    try {
-        sessionStorage.setItem('v_nav', '1');
-    } catch (e) {
-    }
-    showOSD('> канал 0' + chanNum(href.split('/').pop()), 900);
-    fx.classList.add('on');
-    document.documentElement.classList.add('crt-out');
-    setTimeout(() => {
-        location.href = href;
-    }, 560);
-}
-
-document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-nav]');
-    if (!a) return;
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || a.target === '_blank') return;
-    e.preventDefault();
-    navTo(href);
-});
-
-/* включение кинескопа при входе + канал-OSD */
-(function powerOn() {
-    let nav = false, booted = false;
-    try {
-        nav = sessionStorage.getItem('v_nav') === '1';
-        sessionStorage.removeItem('v_nav');
-        booted = sessionStorage.getItem('v_booted') === '1';
-    } catch (e) {
-    }
-    const file = location.pathname.split('/').pop() || 'index.html';
-    if (nav && booted && !RM) {
-        document.documentElement.classList.add('crt-in');
-        fx.classList.add('on');
-        setTimeout(() => {
-            document.documentElement.classList.remove('crt-in');
-            fx.classList.remove('on');
-        }, 660);
-        setTimeout(() => showOSD('> канал 0' + chanNum(file), 1600), 260);
-    } else {
-        setTimeout(() => showOSD('> канал 0' + chanNum(file), 1600), 900);
-    }
-})();
-
 /* спящий режим */
 (function idleSleep() {
     const ov = document.createElement('div');
@@ -310,8 +312,10 @@ document.addEventListener('click', e => {
 function downloadResume() {
     const c = CONTENT, L = [];
     L.push('='.repeat(46), '  ' + c.name.toUpperCase() + ' — ' + c.role.toUpperCase(), '='.repeat(46), '', 'КОНТАКТЫ');
-    L.push('  telegram : ' + c.contacts.telegram, '  email    : ' + c.contacts.email, '  github   : ' + c.contacts.github, '', 'ОПЫТ');
-    L.push('  ' + c.about.experience, '', 'НАВЫКИ');
+    if (c.contacts.telegram) L.push('  telegram : ' + c.contacts.telegram);
+    L.push('  email    : ' + c.contacts.email, '  github   : ' + c.contacts.github);
+    L.push('  локация  : ' + c.job.location, '  формат   : ' + c.job.format, '', 'ОПЫТ');
+    L.push('  ' + c.about.experience, '  ' + c.about.education, '', 'О СЕБЕ', '  ' + c.about.text, '', 'НАВЫКИ');
     ['advanced', 'mid', 'basic'].forEach(lv => {
         L.push('  [' + LEVELS[lv].ru + ']');
         CONTENT.skillOrder.filter(id => CONTENT.skills[id].level === lv).forEach(id => {
@@ -320,7 +324,7 @@ function downloadResume() {
         });
     });
     L.push('', 'ПРОЕКТЫ');
-    c.projects.forEach(p => L.push('  * ' + p.name + ' [' + p.status + ']', '    ' + p.stack.join(', '), '    ' + p.repo));
+    c.projects.forEach(p => L.push('  * ' + p.name + ' [' + p.status + ']', '    ' + p.desc, '    ' + p.stack.join(', '), '    ' + p.repo));
     L.push('', 'СЕЙЧАС', '  ' + c.about.now, '', '— сгенерировано портфолио-терминалом ☕');
     const blob = new Blob([L.join('\n')], {type: 'text/plain;charset=utf-8'});
     const a = document.createElement('a');

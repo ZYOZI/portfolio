@@ -1,12 +1,7 @@
 /* ═════════════════════════════════════════════════════════════
    ВЕСЬ ТЕКСТ САЙТА — ЗДЕСЬ.
    Навыки: pct — процент, level — 'advanced' | 'mid' | 'basic'.
-   Контакты/проекты/проценты: если в ZyozikPartfolio.html они настоящие —
-   скопируй соответствующие объекты оттуда сюда один-в-один.
    ═════════════════════════════════════════════════════════════ */
-const QW = 'Qwertyqwerty qwerty q we rty qwerty.';
-const Q2 = QW + ' ' + QW, Q4 = Q2 + ' ' + Q2, Q6 = Q4 + ' ' + Q2;
-
 const LEVELS = {
     advanced: {ru: 'продвинутый', dir: 'advanced/', color: 'var(--ph)'},
     mid: {ru: 'средний', dir: 'mid/', color: 'var(--blue)'},
@@ -15,16 +10,27 @@ const LEVELS = {
 
 const CONTENT = {
     name: 'Владимир Золотов',
+    short: 'Володя',
     role: 'Java Developer',
+    heroTagline: '// 4 года 2 месяца в проде · Java-бэкенд · курс на AI-инженерию',
     about: {
-        t1: 'Владимир Золотов',
-        t2: 'Java Developer',
+        t1: 'Бэкенд-инженер',
+        t2: 'из Ростелекома',
         experience: 'Ростелеком, май 2022 — июнь 2026 · 4 года 2 месяца',
+        education: 'МФЮА, информатика и ВТ, 2025',
         text: 'Четыре года в бэкенде Ростелекома: микросервисы для Wink, ВК Tech, РСХБ, Газпрома и Банка Авангард. Проектировал REST API и описывал контракты в OpenAPI. Ускорил два процесса на 80%, ключевые endpoints на 5–20%, сократил техдолг на 20% и перевёл два модуля на Spring Boot. Делаю Code Review и считаю документацию частью работы.',
         now: 'Создаю игру, бота, улучшаю сайт портфолио и пью кофе'
     },
-    heroTagline: '// код, кофе и кот — три опоры этого терминала',
-    contacts: {telegram: '@qwerty', email: 'qwerty@example.com', github: 'github.com/qwerty'},
+    job: {
+        open: true,
+        location: 'Каменск-Уральский · удалённо',
+        format: 'полная занятость · удалённый формат'
+    },
+    contacts: {
+        telegram: '',
+        email: 'vvvovcan@mail.ru',
+        github: 'github.com/ZYOZI'
+    },
     skills: {
         /* ── продвинутый ── */
         java: {
@@ -181,31 +187,31 @@ const CONTENT = {
     skillOrder: ['java', 'javase', 'streamapi', 'spring', 'jdbc', 'rest', 'openapi', 'postgres', 'sql', 'liquibase', 'kafka', 'docker', 'compose', 'maven', 'gitlabci', 'cicd', 'json', 'xml', 'codereview', 'techdoc', 'confluence', 'jira', 'hibernate', 'k8s', 'jenkins', 'git', 'github', 'microservices', 'integration', 'swagger', 'junit', 'mockito', 'tdd', 'python', 'gradle', 'ai', 'prompt', 'english'],
     projects: [
         {
-            name: 'qwerty-service',
-            status: 'production',
-            desc: Q2,
-            stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
-            code: '#',
-            demo: '#',
-            repo: 'github.com/qwerty/qwerty-service'
-        },
-        {
-            name: 'qwerty-bot',
+            name: 'regeneration-game',
             status: 'wip',
-            desc: Q2,
-            stack: ['Java', 'Kafka', 'Redis'],
-            code: '#',
+            desc: 'Прототип игры по мотивам новеллы «Перерождение»: сцены, диалоги, ветвление и сохранения.',
+            stack: ['Java', 'Swing', 'JSON'],
+            code: 'https://github.com/ZYOZI/regeneration-game',
             demo: '#',
-            repo: 'github.com/qwerty/qwerty-bot'
+            repo: 'github.com/ZYOZI/regeneration-game'
         },
         {
-            name: 'qwerty-cli',
-            status: 'pet',
-            desc: Q2,
-            stack: ['Java', 'Maven', 'JUnit 5'],
+            name: 'portfolio-terminal',
+            status: 'production',
+            desc: 'Этот сайт: CRT-терминал на чистом HTML/CSS/JS без сборки. Шесть страниц, shell, кот и god mode.',
+            stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+            code: 'https://github.com/ZYOZI/portfolio',
+            demo: 'https://zyozi.github.io/portfolio/',
+            repo: 'github.com/ZYOZI/portfolio'
+        },
+        {
+            name: 'rag-bot',
+            status: 'wip',
+            desc: 'RAG-бот по своим документам: эмбеддинги, векторный поиск в pgvector, локальные модели через Ollama.',
+            stack: ['Java', 'Spring AI', 'pgvector', 'Ollama'],
             code: '#',
             demo: '#',
-            repo: 'github.com/qwerty/qwerty-cli'
+            repo: 'github.com/ZYOZI/rag-bot'
         }
     ]
 };
