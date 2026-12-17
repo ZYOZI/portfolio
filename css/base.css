@@ -210,21 +210,17 @@ a {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")
 }
 
-/* загрузка: скрыта по умолчанию, включается только на первом входе */
+/* загрузка */
 .boot {
     position: fixed;
     inset: 0;
     z-index: 500;
     background: linear-gradient(#041010, #030b0b);
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     transition: opacity .5s
-}
-
-.boot.run {
-    display: flex
 }
 
 .boot::after {
@@ -465,6 +461,21 @@ html.snap .snap-sec {
         opacity: 1;
         transform: none
     }
+}
+
+/* переключение каналов */
+.navfx {
+    position: fixed;
+    inset: 0;
+    z-index: 480;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .12s;
+    background: repeating-linear-gradient(0deg, rgba(94, 234, 212, .07) 0 2px, transparent 2px 5px), radial-gradient(ellipse at center, rgba(94, 234, 212, .12), rgba(2, 8, 8, .92))
+}
+
+.navfx.on {
+    opacity: 1
 }
 
 /* кикеры и рейки */
@@ -888,7 +899,7 @@ html.snap .snap-sec {
         animation: none
     }
 
-    .boot {
+    .navfx {
         transition: none
     }
 }

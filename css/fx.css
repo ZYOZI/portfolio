@@ -1,84 +1,85 @@
 /* ═══ переходы каналов, спящий режим, нижний кот, подсказка ═══ */
 
-/* плавное гашение/проявление страницы */
-main.wrap {
-    transition: opacity 500ms cubic-bezier(.22, 1, .36, 1)
-}
-
-html.chan-leave main.wrap {
-    opacity: 0
-}
-
-html.chan-enter main.wrap {
-    opacity: 0
-}
-
-/* оверлей перехода: в HTML по умолчанию, скрыт через hidden */
-.transition-overlay {
+.chan-veil {
     position: fixed;
     inset: 0;
-    z-index: 130;
+    z-index: 62;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    background: rgba(3, 12, 12, .97);
+    background: rgba(2, 8, 8, .93);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 300ms cubic-bezier(.22, 1, .36, 1);
+    transition: opacity .22s ease;
 }
 
-.transition-overlay.show {
+.chan-veil.on {
     opacity: 1;
     pointer-events: auto
 }
 
-.transition-overlay[hidden] {
-    display: none !important
+.chan-veil.lite {
+    background: transparent
 }
 
-.transition-overlay::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55))
+.chan-veil.snap {
+    transition: none
 }
 
-.transition-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: .5;
-    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px)
+.chan-box {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .25s, transform .25s
 }
 
-.transition-label {
-    position: relative;
+.chan-veil.on .chan-box {
+    opacity: 1;
+    transform: none
+}
+
+.chan-label {
     color: var(--ph);
     font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: lowercase;
-    text-shadow: 0 0 14px rgba(94, 234, 212, .45);
+    font-weight: 700;
+    letter-spacing: .24em;
     white-space: nowrap;
+    text-shadow: 0 0 14px rgba(94, 234, 212, .55);
 }
 
-.transition-bar {
+.chan-bar {
+    margin-top: 11px;
+    height: 3px;
+    width: 172px;
+    background: rgba(94, 234, 212, .16);
     position: relative;
-    width: 220px;
-    height: 2px;
-    background: var(--line2);
     overflow: hidden
 }
 
-.transition-bar-fill {
+.chan-bar i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
     width: 0;
-    height: 100%;
     background: var(--ph);
-    box-shadow: 0 0 10px rgba(94, 234, 212, .7);
-    transition: width 700ms cubic-bezier(.22, 1, .36, 1)
+    box-shadow: 0 0 12px rgba(94, 234, 212, .85)
+}
+
+.chan-veil.fill .chan-bar i {
+    animation: chanFill .62s linear forwards
+}
+
+.chan-veil.done .chan-bar i {
+    width: 100%
+}
+
+@keyframes chanFill {
+    from {
+        width: 0
+    }
+    to {
+        width: 100%
+    }
 }
 
 /* спящий режим */
@@ -237,19 +238,24 @@ html.chan-enter main.wrap {
         padding: 11px 14px
     }
 
-    .transition-label {
+    .chan-label {
         font-size: 12px;
-        letter-spacing: 1.5px
+        letter-spacing: .18em
     }
 
-    .transition-bar {
-        width: 180px
+    .chan-bar {
+        width: 140px
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    main.wrap, .transition-overlay, .transition-bar-fill {
+    .chan-veil, .chan-box {
         transition: none
+    }
+
+    .chan-veil.fill .chan-bar i {
+        animation: none;
+        width: 100%
     }
 
     .idle-z, .acat-z {
