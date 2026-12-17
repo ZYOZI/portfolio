@@ -317,3 +317,28 @@ document.addEventListener('visibilitychange', () => {
 console.log('%c☕ portfolio.jar — запущен', 'color:#f2b63c;font-size:15px;font-weight:bold');
 console.log('%cpsst… ↑ ↑ ↓ ↓ ← → ← → B A', 'color:#5eead4');
 console.log('%c七転び八起き', 'color:#f2b63c;font-size:13px');
+
+/* ═══ канал-OSD и спящий режим ═══ */
+(function(){
+  const file = location.pathname.split('/').pop() || 'index.html';
+  const n = Math.max(0, PAGE_FILES.indexOf(file)) + 1;
+  const osd = document.createElement('div');
+  osd.className = 'chan-osd';
+  osd.textContent = '> канал 0' + n;
+  document.body.appendChild(osd);
+  requestAnimationFrame(() => osd.classList.add('on'));
+  setTimeout(() => { osd.classList.remove('on'); setTimeout(() => osd.remove(), 600); }, 1500);
+
+  const ov = document.createElement('div');
+  ov.className = 'idle-ov';
+  ov.innerHTML = '<span class="idle-z">z Z</span><span class="idle-t">спящий режим · двинь мышью или нажми клавишу</span>';
+  document.body.appendChild(ov);
+  let t;
+  function wake(){
+    ov.classList.remove('on');
+    clearTimeout(t);
+    t = setTimeout(() => ov.classList.add('on'), 60000);
+  }
+  ['mousemove','mousedown','keydown','touchstart','scroll','wheel'].forEach(ev => addEventListener(ev, wake, { passive:true }));
+  wake();
+})();
