@@ -14,7 +14,7 @@ const CONTENT = {
     role: 'Java Developer',
     about: {
         t1: 'Привет!',
-        t2: 'Я Володя.',
+        t2: 'Я Володя',
         experience: 'Ростелеком, май 2022 — июнь 2026 · 4 года 2 месяца',
         education: 'МФЮА, информатика и ВТ, 2025',
         text: 'Четыре года разбирал enterprise-бэкенд на части и собирал обратно — уже быстрее. ' +
@@ -195,7 +195,9 @@ const CONTENT = {
         {
             name: 'regeneration-game',
             status: 'wip',
-            desc: 'Прототип игры по мотивам новеллы «Перерождение»: сцены, диалоги, ветвление и сохранения.',
+            desc: '2D top-down RPG на Java и LibGDX. Прототип по мотивам визуальной новеллы\n' +
+                '«Перерождение»: герой Рэйзор попадает в иной мир и проходит путь\n' +
+                'от ученика Тени до воина.',
             stack: ['Java', 'Swing', 'JSON'],
             code: 'https://github.com/ZYOZI/regeneration-game',
             demo: '#',
