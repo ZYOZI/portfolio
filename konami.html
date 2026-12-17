@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        try{
-            if(sessionStorage.getItem('v_booted')==='1')document.documentElement.classList.add('booted-before');
-            if(sessionStorage.getItem('v_ptnav'))document.documentElement.classList.add('pt-arrive');
-        }catch(e){}
+        try {
+            if (sessionStorage.getItem('v_booted') === '1') document.documentElement.classList.add('booted-before');
+            if (sessionStorage.getItem('v_ptnav')) document.documentElement.classList.add('pt-arrive');
+        } catch (e) {
+        }
     </script>
     <title>秘密 — Vladimir</title>
     <meta name="description" content="Секретная страница портфолио">
@@ -61,18 +62,10 @@
         </div>
 
         <div class="panel prank">
-            <div class="prank-h"><span class="kj">蓮</span> warframe.mem — клик или перетащи картинку</div>
-            <div class="wf-frame" id="wfFrame">
-                <img id="wfImg" alt="мем" hidden>
-                <div class="wf-ph" id="wfPh"><span class="glyph">蓮</span>мем из Warframe ждёт здесь<br><span
-                        class="tiny">кликни или перетащи файл</span></div>
+            <div class="prank-h"><span class="kj">蓮</span> warframe.mem — обожаю куллерво!</div>
+            <div class="wf-frame">
+                <img class="wf-gif" src="assets/img/warframe-mem.gif" alt="Куллерво из Warframe на снежной вершине">
             </div>
-            <div class="wf-bar">
-                <span class="muted" id="wfCap"></span>
-                <button class="lnk teal" id="wfCapBtn" hidden>[caption]</button>
-                <button class="lnk muted" id="wfXBtn" hidden>[x]</button>
-            </div>
-            <input type="file" id="wfFile" accept="image/*" hidden>
         </div>
 
         <div class="panel prank">
