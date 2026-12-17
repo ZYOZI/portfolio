@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — Vladimir</title>
-<meta name="description" content="About — Vladimir, Java Developer">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Vladimir</title>
+  <meta name="description" content="About — Владимир Золотов, Java Developer">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/terminal.css">
 </head>
 <body data-page="about">
 
@@ -40,25 +41,36 @@
 <main class="wrap">
   <div class="page-head"><span class="prompt">&gt; </span><span class="gold glow">About</span> <span class="muted">// about.java</span></div>
   <div class="panel codeblock">
-    <div class="cl"><span class="ln">1</span><span class="code"><span class="cm">// 継続は力なり — постоянство есть сила</span></span></div>
+    <div class="cl"><span class="ln">1</span><span class="code"><span class="cm">// legacy — это не приговор, а список задач</span></span></div>
     <div class="cl"><span class="ln">2</span><span class="code"><span class="kw">public class</span> <span class="cls">Vladimir</span> <span class="kw">implements</span> <span class="cls">Developer</span> {</span></div>
     <div class="cl"><span class="ln">3</span><span class="code"></span></div>
-    <div class="cl"><span class="ln">4</span><span class="code">    <span class="kw">private final</span> String role = <span class="str">"Java Developer"</span>;</span></div>
-    <div class="cl"><span class="ln">5</span><span class="code">    <span class="kw">private final</span> String location = <span class="str">"Qwerty City"</span>;</span></div>
-    <div class="cl"><span class="ln">6</span><span class="code">    <span class="kw">private final int</span> coffeePerDay = <span class="num">3</span>;</span></div>
-    <div class="cl"><span class="ln">7</span><span class="code"></span></div>
-    <div class="cl"><span class="ln">8</span><span class="code">    <span class="ann">@Override</span></span></div>
-    <div class="cl"><span class="ln">9</span><span class="code">    <span class="kw">public</span> String <span class="fn">bio</span>() {</span></div>
-    <div class="cl"><span class="ln">10</span><span class="code">        <span class="kw">return</span> <span class="str">"Qwertyqwerty qwerty q we rty qwerty. "</span></span></div>
-    <div class="cl"><span class="ln">11</span><span class="code">             + <span class="str">"Qwertyqwerty qwerty q we rty qwerty."</span>;</span></div>
-    <div class="cl"><span class="ln">12</span><span class="code">    }</span></div>
-    <div class="cl"><span class="ln">13</span><span class="code">}</span></div>
+    <div class="cl"><span class="ln">4</span><span class="code">    <span class="kw">private final</span> String name = <span class="str">"Владимир Золотов"</span>;</span></div>
+    <div class="cl"><span class="ln">5</span><span class="code">    <span class="kw">private final</span> String role = <span class="str">"Java Developer"</span>;</span></div>
+    <div class="cl"><span class="ln">6</span><span class="code">    <span class="kw">private final</span> String experience = <span class="str">"Ростелеком, май 2022 — июнь 2026"</span>;</span></div>
+    <div class="cl"><span class="ln">7</span><span class="code">    <span class="kw">private final</span> String education = <span class="str">"МФЮА, информатика и ВТ, 2025"</span>;</span></div>
+    <div class="cl"><span class="ln">8</span><span class="code">    <span class="kw">private final int</span> coffeePerDay = <span class="num">3</span>; <span class="cm">// показатель стабильный</span></span></div>
+    <div class="cl"><span class="ln">9</span><span class="code"></span></div>
+    <div class="cl"><span class="ln">10</span><span class="code">    <span class="ann">@Override</span></span></div>
+    <div class="cl"><span class="ln">11</span><span class="code">    <span class="kw">public</span> String <span class="fn">bio</span>() {</span></div>
+    <div class="cl"><span class="ln">12</span><span class="code">        <span class="kw">return</span> <span class="str">"Четыре года в бэкенде Ростелекома: микросервисы для Wink, "</span></span></div>
+    <div class="cl"><span class="ln">13</span><span class="code">             + <span class="str">"ВК Tech, РСХБ, Газпрома и Банка Авангард. Проектировал REST API "</span></span></div>
+    <div class="cl"><span class="ln">14</span><span class="code">             + <span class="str">"и описывал контракты в OpenAPI. "</span></span></div>
+    <div class="cl"><span class="ln">15</span><span class="code">             + <span class="str">"Ускорил два процесса на 80%, ключевые endpoints на 5–20%, "</span></span></div>
+    <div class="cl"><span class="ln">16</span><span class="code">             + <span class="str">"сократил техдолг на 20% и перевёл два модуля на Spring Boot. "</span></span></div>
+    <div class="cl"><span class="ln">17</span><span class="code">             + <span class="str">"Делаю Code Review и считаю документацию частью работы."</span>;</span></div>
+    <div class="cl"><span class="ln">18</span><span class="code">    }</span></div>
+    <div class="cl"><span class="ln">19</span><span class="code"></span></div>
+    <div class="cl"><span class="ln">20</span><span class="code">    <span class="kw">public</span> String <span class="fn">now</span>() {</span></div>
+    <div class="cl"><span class="ln">21</span><span class="code">        <span class="kw">return</span> <span class="str">"Создаю игру, бота, улучшаю сайт портфолио и пью кофе"</span>;</span></div>
+    <div class="cl"><span class="ln">22</span><span class="code">    }</span></div>
+    <div class="cl"><span class="ln">23</span><span class="code">}</span></div>
+    <div class="cl"><span class="ln">24</span><span class="code"><span class="cm">// команда мечты: ревью по делу, взаимопомощь, архитектура посложнее</span></span></div>
   </div>
   <div class="panel gitlog reveal">
     <div><span class="cm">$</span> git log --career --oneline</div>
-    <div><span class="gold">* a1b2c3d</span> <span class="teal">(HEAD -&gt; main)</span> <span class="muted">2024 — now</span> · Qwerty Team · Java Developer</div>
-    <div><span class="gold">* d4e5f6a</span> <span class="muted">2022 — 2024</span> · Qwerty Labs · Junior Java Developer</div>
-    <div><span class="gold">* b7c8d9e</span> <span class="muted">2021</span> · qwerty certificate · first commit</div>
+    <div><span class="gold">* d4e5f6a</span> <span class="muted">2022 — 2026</span> · Ростелеком · Java-разработчик · 4 года 2 месяца</div>
+    <div><span class="gold">* b7c8d9e</span> <span class="muted">2025</span> · МФЮА · информатика и вычислительная техника</div>
+    <div><span class="gold">* c0ffee1</span> <span class="muted">2022</span> · первый коммерческий коммит</div>
   </div>
   <div class="panel footer-panel">
     <div class="footer-inner">
@@ -95,5 +107,6 @@
 
 <script src="js/content.js"></script>
 <script src="js/core.js"></script>
+<script src="js/terminal.js"></script>
 </body>
 </html>
