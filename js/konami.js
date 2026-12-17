@@ -1,4 +1,11 @@
-/* ═══ konami ═══ */
+/* ═══ konami: глазки, typer, cake, danger, скрытый вход ═══ */
+
+/* чистим легаси-ключи от старой загрузки мемов */
+try {
+    localStorage.removeItem('v_wf');
+    localStorage.removeItem('v_wfcap');
+} catch (e) {
+}
 
 /* японские глазки */
 const eyes = [];
@@ -52,76 +59,6 @@ setInterval(() => {
         setTimeout(() => wrap.classList.remove('blink'), 140);
     }
 }, 1600);
-
-/* warframe frame */
-function wfRender() {
-    const data = localStorage.getItem('v_wf');
-    const cap = localStorage.getItem('v_wfcap') || '';
-    if (data) {
-        $('wfImg').src = data;
-        $('wfImg').hidden = false;
-        $('wfPh').hidden = true;
-        $('wfCap').textContent = cap || '// без подписи';
-        $('wfCapBtn').hidden = false;
-        $('wfXBtn').hidden = false;
-    } else {
-        $('wfImg').hidden = true;
-        $('wfPh').hidden = false;
-        $('wfCap').textContent = '';
-        $('wfCapBtn').hidden = true;
-        $('wfXBtn').hidden = true;
-    }
-}
-
-function wfLoad(file) {
-    if (!file || !file.type.startsWith('image/')) {
-        toast('[err] это не картинка', 'err');
-        return;
-    }
-    if (file.size > 2.5 * 1024 * 1024) {
-        toast('[err] больше 2.5 МБ — сожми картинку', 'err');
-        return;
-    }
-    const fr = new FileReader();
-    fr.onload = () => {
-        try {
-            localStorage.setItem('v_wf', fr.result);
-        } catch {
-            toast('[err] не влезло в память браузера — картинка поменьше', 'err');
-            return;
-        }
-        wfRender();
-        toast('[ok] мем принят. lotus одобряет');
-    };
-    fr.readAsDataURL(file);
-}
-
-$('wfFrame').addEventListener('click', () => $('wfFile').click());
-$('wfFile').addEventListener('change', e => wfLoad(e.target.files[0]));
-['dragover', 'dragenter'].forEach(ev => $('wfFrame').addEventListener(ev, e => {
-    e.preventDefault();
-    $('wfFrame').classList.add('over');
-}));
-['dragleave', 'drop'].forEach(ev => $('wfFrame').addEventListener(ev, e => {
-    e.preventDefault();
-    $('wfFrame').classList.remove('over');
-}));
-$('wfFrame').addEventListener('drop', e => wfLoad(e.dataTransfer.files[0]));
-$('wfCapBtn').addEventListener('click', () => {
-    const cur = localStorage.getItem('v_wfcap') || '';
-    const v = prompt('Подпись к мему:', cur);
-    if (v !== null) {
-        localStorage.setItem('v_wfcap', v);
-        wfRender();
-    }
-});
-$('wfXBtn').addEventListener('click', () => {
-    localStorage.removeItem('v_wf');
-    localStorage.removeItem('v_wfcap');
-    wfRender();
-    toast('[ok] мем удалён');
-});
-wfRender();
 
 /* typer */
 (async function typer() {
