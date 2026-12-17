@@ -1,0 +1,33 @@
+/* ═══ konami ═══ */
+.konami-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0 20px}
+.prank{padding:32px 34px;margin:0}
+.prank-h{font-size:13.5px;color:var(--ph-dim);margin-bottom:22px;display:flex;gap:10px;align-items:center}
+.prank-h .kj{font-family:var(--jp);font-size:17px;color:var(--ph)}
+.eyes-row{display:flex;align-items:center;justify-content:center;gap:30px;min-height:150px;flex-wrap:wrap}
+.eyejp{filter:drop-shadow(0 0 10px rgba(94,234,212,.35));transition:transform .12s;animation:eyefloat 5s ease-in-out infinite}
+.eyejp:nth-child(2){animation-delay:-1.6s}
+.eyejp:nth-child(3){animation-delay:-3.1s}
+@keyframes eyefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.eyejp.blink{transform:scaleY(.08)}
+.wf-frame{border:1px dashed var(--line2);border-radius:14px;min-height:230px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:all .2s;position:relative;background:rgba(2,10,10,.5)}
+.wf-frame.over{border-color:var(--ph);background:rgba(94,234,212,.07);box-shadow:0 0 20px rgba(94,234,212,.15)}
+.wf-frame img{max-width:100%;max-height:340px;display:block}
+.wf-ph{text-align:center;color:var(--muted);padding:24px}
+.wf-ph .glyph{font-family:var(--jp);font-size:46px;color:var(--ph);display:block;margin-bottom:12px;text-shadow:0 0 16px rgba(94,234,212,.5)}
+.wf-bar{display:flex;align-items:center;gap:16px;margin-top:14px;font-size:13.5px}
+.wf-bar .muted{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.typer-line{font-size:clamp(15px,2vw,20px);min-height:4.2em;color:var(--soft)}
+.cake-btn{margin-top:18px;color:var(--amber);border:1px solid #6b4d12;border-radius:10px;padding:10px 22px;transition:all .2s}
+.cake-btn:hover{background:#020a0a;box-shadow:0 0 14px rgba(242,182,60,.25)}
+.danger-zone{position:relative;height:180px}
+.danger-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--red);border:1px solid #6b2333;border-radius:10px;padding:11px 24px;transition:left .18s,top .18s;background:rgba(30,6,12,.7)}
+.danger-btn:hover{background:rgba(45,8,16,.85);box-shadow:0 0 14px rgba(255,84,112,.3)}
+.danger-count{position:absolute;right:0;bottom:0;font-size:12.5px;color:var(--muted)}
+.konami-foot{text-align:center;margin:6px 0 30px;font-family:var(--jp);letter-spacing:.3em}
+.quake{animation:quake .4s}
+@keyframes quake{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,-1px)}}
+@media(max-width:980px){
+  .konami-grid{grid-template-columns:1fr}
+  .prank{padding-left:26px;padding-right:26px}
+}
+@media(prefers-reduced-motion:reduce){.eyejp{animation:none}}

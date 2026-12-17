@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Vladimir</title>
+<meta name="description" content="About — Vladimir, Java Developer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body data-page="about">
+
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<div class="boot" id="boot">
+  <div class="boot-kanji">接続中</div>
+  <div class="boot-title" id="bootTitle">CONNECTING</div>
+  <div class="boot-bar" id="bootBar"></div>
+  <div class="boot-scale"><span id="bootPct">0%</span><span>100%</span></div>
+  <div class="boot-log" id="bootLog">&gt; handshake…</div>
+</div>
+
+<div class="tabsbar" id="tabsbar">
+  <nav class="tabs wrap" aria-label="Страницы">
+    <a class="tab" href="index.html" data-page="main" data-nav>Main</a>
+    <a class="tab" href="about.html" data-page="about" data-nav>About</a>
+    <a class="tab" href="skills.html" data-page="skills" data-nav>Skills</a>
+    <a class="tab" href="projects.html" data-page="projects" data-nav>Projects</a>
+    <a class="tab" href="contacts.html" data-page="contacts" data-nav>Contacts</a>
+    <a class="tab" href="konami.html" data-page="konami" data-nav><span id="tabStar" hidden>★ </span>Konami</a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <div class="page-head"><span class="prompt">&gt; </span><span class="gold glow">About</span> <span class="muted">// about.java</span></div>
+  <div class="panel codeblock">
+    <div class="cl"><span class="ln">1</span><span class="code"><span class="cm">// 継続は力なり — постоянство есть сила</span></span></div>
+    <div class="cl"><span class="ln">2</span><span class="code"><span class="kw">public class</span> <span class="cls">Vladimir</span> <span class="kw">implements</span> <span class="cls">Developer</span> {</span></div>
+    <div class="cl"><span class="ln">3</span><span class="code"></span></div>
+    <div class="cl"><span class="ln">4</span><span class="code">    <span class="kw">private final</span> String role = <span class="str">"Java Developer"</span>;</span></div>
+    <div class="cl"><span class="ln">5</span><span class="code">    <span class="kw">private final</span> String location = <span class="str">"Qwerty City"</span>;</span></div>
+    <div class="cl"><span class="ln">6</span><span class="code">    <span class="kw">private final int</span> coffeePerDay = <span class="num">3</span>;</span></div>
+    <div class="cl"><span class="ln">7</span><span class="code"></span></div>
+    <div class="cl"><span class="ln">8</span><span class="code">    <span class="ann">@Override</span></span></div>
+    <div class="cl"><span class="ln">9</span><span class="code">    <span class="kw">public</span> String <span class="fn">bio</span>() {</span></div>
+    <div class="cl"><span class="ln">10</span><span class="code">        <span class="kw">return</span> <span class="str">"Qwertyqwerty qwerty q we rty qwerty. "</span></span></div>
+    <div class="cl"><span class="ln">11</span><span class="code">             + <span class="str">"Qwertyqwerty qwerty q we rty qwerty."</span>;</span></div>
+    <div class="cl"><span class="ln">12</span><span class="code">    }</span></div>
+    <div class="cl"><span class="ln">13</span><span class="code">}</span></div>
+  </div>
+  <div class="panel gitlog reveal">
+    <div><span class="cm">$</span> git log --career --oneline</div>
+    <div><span class="gold">* a1b2c3d</span> <span class="teal">(HEAD -&gt; main)</span> <span class="muted">2024 — now</span> · Qwerty Team · Java Developer</div>
+    <div><span class="gold">* d4e5f6a</span> <span class="muted">2022 — 2024</span> · Qwerty Labs · Junior Java Developer</div>
+    <div><span class="gold">* b7c8d9e</span> <span class="muted">2021</span> · qwerty certificate · first commit</div>
+  </div>
+  <div class="panel footer-panel">
+    <div class="footer-inner">
+      <div class="fcl"><span class="fln">1</span><span><span class="cm">$ </span><span class="err" id="whatnext"></span></span></div>
+      <div class="fcl"><span class="fln">2</span>
+        <span class="footer-cmds">
+          <a class="cmd" href="projects.html" data-nav>[view --<span class="teal u">projects</span>]</a>
+          <a class="cmd" href="#" data-resume>[download --<span class="gold u">resume</span>]</a>
+          <a class="cmd" href="contacts.html" data-nav>[contact --<span class="purple u">me</span>]</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="statusbar">
+  <div class="sb-left">
+    <span>⎇ main</span>
+    <span id="build" class="st-gold">… compiling</span>
+    <span id="godBadge" hidden title="klik">★ god mode</span>
+  </div>
+  <div class="sb-right">
+    <span class="jp-label sm-hide">接続安定</span>
+    <span id="secind" class="sm-hide">block 1/4</span>
+    <span id="lncol">Ln 1, Col 1</span>
+    <span class="sm-hide">UTF-8</span>
+    <span class="sm-hide">Java</span>
+    <span id="clock"></span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<noscript><div style="padding:20px;text-align:center">Для сайта нужен включённый JavaScript.</div></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>
