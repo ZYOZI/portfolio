@@ -74,7 +74,6 @@ function startHero() {
     setTimeout(playHero, 200);
 }
 
-$('heroTagline').textContent = CONTENT.heroTagline;
 $('sec-hero').addEventListener('click', () => {
     if (heroState !== 'typing') playHero();
 });
@@ -177,7 +176,7 @@ function petLabel() {
 }
 
 petLabel();
-const PURRS = ['mrrp.', 'purrrrr…', '*смотрит осуждающе*', '*принимает ласку*', 'мяу. это по-джавистски', 'にゃ〜'];
+const PURRS = ['mrrp.', 'purrrrr…', '*смотрит осуждающе*', 'мяууу....', 'にゃ〜'];
 $('cat').addEventListener('click', e => {
     petN++;
     localStorage.setItem('v_pet', petN);

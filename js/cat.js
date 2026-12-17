@@ -8,7 +8,7 @@
     pet:   [' /\\_/\\','( ^.^ )',' /| |\\'],
     sleep: [' /\\_/\\','( -.- )',' /| |\\']
   };
-  const PURRS = ['mrrp.', 'purrrrr…', '*довольный кот*', 'мяу.', 'にゃ〜'];
+  const PURRS = ['mrrp.', 'purrrrr…', '*довольный кот*', 'мяуууу.....', 'にゃ〜'];
   const wrap = document.createElement('div');
   wrap.className = 'acat'; wrap.id = 'acat';
   wrap.tabIndex = 0; wrap.title = 'погладить кота';
