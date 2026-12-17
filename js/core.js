@@ -4,25 +4,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAGE = document.body.dataset.page;
 const PAGE_FILES = ['index.html', 'about.html', 'skills.html', 'projects.html', 'contacts.html', 'konami.html'];
-const CHANNELS = [
-    'канал 01 · главная',
-    'канал 02 · обо мне',
-    'канал 03 · навыки',
-    'канал 04 · проекты',
-    'канал 05 · контакты',
-    'канал 06 · konami'
-];
-const EASE = 'cubic-bezier(.22,1,.36,1)';
+const PAGE_RU = ['главная', 'обо мне', 'навыки', 'проекты', 'контакты', 'секрет'];
 let baseTitle = document.title;
-
-function currentFile() {
-    return location.pathname.split('/').pop() || 'index.html';
-}
-
-function chanIndex(file) {
-    const i = PAGE_FILES.indexOf(file);
-    return i < 0 ? 0 : i;
-}
 
 function measure() {
     document.documentElement.style.setProperty('--hh', $('tabsbar').offsetHeight + 'px');
@@ -139,47 +122,43 @@ if ($('coffeePre')) {
     if (!RM) setInterval(drawSteam, 450);
 }
 
-/* ═══ переход «канал NN · имя»: оверлей в HTML, без моргания ═══ */
-const overlay = $('transitionOverlay');
-const tLabel = $('tLabel');
-const tBar = $('tBar');
+/* ═══ переход «канал NN · имя»: затемнение + прогресс ═══ */
+const veil = document.createElement('div');
+veil.className = 'chan-veil';
+veil.innerHTML = '<div class="chan-box"><div class="chan-label"></div><div class="chan-bar"><i></i></div></div>';
+document.body.appendChild(veil);
+const veilLabel = veil.querySelector('.chan-label');
 
-function resetBar() {
-    tBar.style.transition = 'none';
-    tBar.style.width = '0';
+function chanIndex(file) {
+    return Math.max(0, PAGE_FILES.indexOf(file));
 }
 
-function fillBar() {
-    requestAnimationFrame(() => {
-        tBar.style.transition = 'width 700ms ' + EASE;
-        tBar.style.width = '100%';
-    });
+function chanText(file) {
+    const i = chanIndex(file);
+    return '> канал 0' + (i + 1) + ' · ' + PAGE_RU[i];
 }
 
 let navigating = false;
 
 function navTo(href) {
-    const file = href.split('/').pop() || 'index.html';
-    if (file === currentFile()) return;
     if (RM) {
         location.href = href;
         return;
     }
     if (navigating) return;
     navigating = true;
+    const file = href.split('/').pop() || 'index.html';
     try {
         sessionStorage.setItem('v_nav', file);
     } catch (e) {
     }
-    tLabel.textContent = '> ' + CHANNELS[chanIndex(file)];
-    overlay.removeAttribute('hidden');
-    resetBar();
-    overlay.classList.add('show');
-    fillBar();
-    document.documentElement.classList.add('chan-leave');
+    veilLabel.textContent = chanText(file);
+    veil.classList.remove('lite', 'done', 'snap');
+    veil.classList.add('on');
+    requestAnimationFrame(() => veil.classList.add('fill'));
     setTimeout(() => {
         location.href = href;
-    }, 750);
+    }, 860);
 }
 
 document.addEventListener('click', e => {
@@ -191,60 +170,59 @@ document.addEventListener('click', e => {
     e.preventDefault();
     navTo(href);
 });
-
-/* вход на страницу: если пришли из перехода, оверлей уже виден — плавно скрываем */
 (function channelIn() {
+    const file = location.pathname.split('/').pop() || 'index.html';
     let dest = null;
     try {
         dest = sessionStorage.getItem('v_nav');
         sessionStorage.removeItem('v_nav');
     } catch (e) {
     }
-    const idx = chanIndex(currentFile());
     if (dest && !RM) {
-        tLabel.textContent = '> ' + CHANNELS[idx];
-        tBar.style.transition = 'none';
-        tBar.style.width = '100%';
-        overlay.removeAttribute('hidden');
-        overlay.classList.add('show');
-        document.documentElement.classList.add('chan-enter');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            overlay.classList.remove('show');
-            document.documentElement.classList.remove('chan-enter');
+        veilLabel.textContent = chanText(file);
+        veil.classList.add('snap', 'on', 'done');
+        requestAnimationFrame(() => {
+            veil.classList.remove('snap');
+            setTimeout(() => veil.classList.remove('on'), 300);
+            setTimeout(() => veil.classList.remove('done', 'fill'), 760);
+        });
+    } else if (!RM) {
+        veilLabel.textContent = chanText(file);
+        veil.classList.add('lite');
+        setTimeout(() => {
+            veil.classList.add('on', 'fill');
             setTimeout(() => {
-                overlay.setAttribute('hidden', '');
-                resetBar();
-            }, 420);
-        }));
+                veil.classList.remove('on');
+                setTimeout(() => veil.classList.remove('lite', 'fill', 'done'), 500);
+            }, 1100);
+        }, 1200);
     }
 })();
 
-/* возврат из bfcache: снимаем оверлей, разблокируем навигацию */
-addEventListener('pageshow', e => {
-    if (!e.persisted) return;
-    navigating = false;
-    overlay.classList.remove('show');
-    overlay.setAttribute('hidden', '');
-    document.documentElement.classList.remove('chan-enter', 'chan-leave');
-    resetBar();
-});
-
-/* ═══ загрузка: только первый вход за сессию, без вспышки на переходах ═══ */
+/* загрузка: один раз за сессию */
 const SEGS = 22;
 (function initBoot() {
-    const boot = $('boot');
-    let skipped = false;
-    try {
-        skipped = sessionStorage.getItem('v_booted') === '1';
-    } catch (e) {
+    const bar = $('bootBar');
+    for (let i = 0; i < SEGS; i++) {
+        const s = document.createElement('div');
+        s.className = 'seg';
+        bar.appendChild(s);
     }
+    const segs = bar.children;
 
-    function complete() {
+    function finish() {
+        for (const s of segs) s.classList.add('on');
+        $('bootPct').textContent = '100%';
+        $('bootTitle').textContent = 'CONNECTED';
+        $('boot').classList.add('done');
+        document.documentElement.classList.remove('booting');
+        setTimeout(() => {
+            const b = $('boot');
+            if (b) b.remove();
+        }, 600);
         const b = $('build');
-        if (b) {
-            b.textContent = '✓ build passing';
-            b.className = 'st-green';
-        }
+        b.textContent = '✓ build passing';
+        b.className = 'st-green';
         try {
             sessionStorage.setItem('v_booted', '1');
         } catch (e) {
@@ -253,33 +231,25 @@ const SEGS = 22;
         document.dispatchEvent(new CustomEvent('v:boot'));
     }
 
-    if (skipped || !boot) {
-        if (boot) boot.remove();
-        document.documentElement.classList.remove('booting');
-        complete();
+    let skipped = false;
+    try {
+        skipped = sessionStorage.getItem('v_booted') === '1';
+    } catch (e) {
+    }
+    if (skipped) {
+        finish();
         return;
     }
-
-    const bar = $('bootBar');
-    for (let i = 0; i < SEGS; i++) {
-        const s = document.createElement('div');
-        s.className = 'seg';
-        bar.appendChild(s);
-    }
-    const segs = bar.children;
-    boot.classList.add('run');
     document.documentElement.classList.add('booting');
-
     let bootSkip = false;
     const skip = () => {
         bootSkip = true;
     };
-    boot.addEventListener('click', skip);
+    $('boot').addEventListener('click', skip);
     const escB = e => {
         if (e.key === 'Escape') skip();
     };
     addEventListener('keydown', escB);
-
     (async () => {
         const log = $('bootLog');
         const logs = [[2, '> 起動… ok'], [5, '> loading assets… ok'], [10, '> brewing coffee… ok'], [15, '> compiling portfolio.jar… ok'], [20, '> access granted']];
@@ -293,14 +263,11 @@ const SEGS = 22;
         $('bootTitle').textContent = 'CONNECTED';
         await sleep(bootSkip ? 120 : 420);
         removeEventListener('keydown', escB);
-        boot.classList.add('done');
-        document.documentElement.classList.remove('booting');
-        setTimeout(() => boot.remove(), 600);
-        complete();
+        finish();
     })();
 })();
 
-/* активная вкладка + god mode + счётчик блоков */
+/* активная вкладка + god mode */
 document.querySelectorAll('.tab').forEach(t => {
     const on = t.dataset.page === PAGE;
     t.classList.toggle('active', on);
@@ -321,12 +288,7 @@ if (god) applyGod();
 $('godBadge').addEventListener('click', () => {
     if (god && !RM) runMatrix();
 });
-if (PAGE !== 'main') {
-    const si = $('secind');
-    si.hidden = false;
-    si.classList.remove('sm-hide');
-    si.textContent = 'block ' + (chanIndex(currentFile()) + 1) + '/6';
-}
+if (PAGE !== 'main') $('secind').hidden = true;
 
 /* спящий режим */
 (function idleSleep() {
@@ -516,7 +478,7 @@ document.addEventListener('keydown', e => {
     }
     if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const f = PAGE_FILES[+e.key - 1];
-        if (f && f !== currentFile()) navTo(f);
+        if (f && !location.pathname.endsWith(f)) navTo(f);
     }
 });
 
