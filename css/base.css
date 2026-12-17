@@ -588,7 +588,6 @@ html.snap .snap-sec {
     text-underline-offset: 7px
 }
 
-/* три команды: лево · точный центр · право */
 .footer-cmds {
     display: grid;
     grid-template-columns:1fr auto 1fr;
@@ -674,6 +673,20 @@ html.snap .snap-sec {
     font-size: clamp(13.5px, 1.6vw, 16.5px);
     line-height: 2.1;
     overflow-x: auto
+}
+
+.gitlog a {
+    color: var(--ph);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--ph-dim);
+    transition: all .15s
+}
+
+.gitlog a:hover {
+    text-shadow: 0 0 10px rgba(94, 234, 212, .5);
+    text-decoration-color: var(--ph)
 }
 
 /* статус-бар */

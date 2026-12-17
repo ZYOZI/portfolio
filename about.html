@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        try{
-            if(sessionStorage.getItem('v_booted')==='1')document.documentElement.classList.add('booted-before');
-            if(sessionStorage.getItem('v_ptnav'))document.documentElement.classList.add('pt-arrive');
-        }catch(e){}
+        try {
+            if (sessionStorage.getItem('v_booted') === '1') document.documentElement.classList.add('booted-before');
+            if (sessionStorage.getItem('v_ptnav')) document.documentElement.classList.add('pt-arrive');
+        } catch (e) {
+        }
     </script>
     <title>About — Vladimir</title>
     <meta name="description" content="About — Владимир Золотов, Java Developer">
@@ -22,7 +23,7 @@
     <link rel="stylesheet" href="css/fx.css">
     <link rel="stylesheet" href="css/page-transitions.css">
 </head>
-<body data-page="about">
+<body data-current="about">
 
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="grain" aria-hidden="true"></div>
@@ -103,12 +104,16 @@
         <div><span class="gold">* b7c8d9e</span> <span class="muted">2025</span> · МФЮА · информатика и вычислительная
             техника
         </div>
-        <div><span class="gold">* k4l7m3n</span> <span class="muted">2024</span> · 1 место · ESMP для VKTech · грамота
-            за разработку для VKTech
+        <div><span class="gold">* k4l7m3n</span> <span class="muted">2024</span> · 1 место · <a
+                href="https://www.company.rt.ru/press/news/d472920/" target="_blank" rel="noopener">ESMP для VKTech</a>
+            · <a href="assets/img/esmp-vktech.jpg" target="_blank" rel="noopener"
+                 title="Открыть фото грамоты">грамота</a> за разработку для VKTech
         </div>
         <div><span class="gold">* c0ffee1</span> <span class="muted">2022</span> · первый коммерческий коммит</div>
-        <div><span class="gold">* a3f5g7h</span> <span class="muted">2019</span> · Школа IT-решений · Успешно прошел програму
-        </div>
+        <div><span class="gold">* a3f5g7h</span> <span class="muted">2019</span> · <a href="https://vk.ru/itsolschool"
+                                                                                      target="_blank" rel="noopener">Школа
+            IT-решений</a> · Успешно прошел <a href="assets/img/diploma-it-school.jpg" target="_blank" rel="noopener"
+                                               title="Открыть фото диплома">програму</a></div>
     </div>
     <div class="panel footer-panel">
         <div class="footer-inner">
@@ -149,9 +154,9 @@
 
 <script src="js/content.js"></script>
 <script src="js/core.js"></script>
-<script src="js/terminal.js"></script>
-<script src="js/cat.js"></script>
 <script src="js/page-transitions.js"></script>
 <script src="js/transitions-wire.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/cat.js"></script>
 </body>
 </html>

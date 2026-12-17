@@ -16,7 +16,7 @@
         contacts: 'контакты',
         konami: 'секрет'
     };
-    const PAGE = document.body.dataset.page;
+    const PAGE = document.body.dataset.current || document.body.dataset.page;
 
     /* исходящий переход: разгон шума → тёмная пауза с плашкой канала → развёртка */
     const BASE = {fade: 460, hold: 420, open: 560, marker: true};
