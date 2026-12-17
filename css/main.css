@@ -21,6 +21,13 @@
     opacity: 1
 }
 
+.hero-tagline {
+    font-size: .5em;
+    line-height: 1.7;
+    display: inline-block;
+    padding-top: .4em
+}
+
 .dots-nav {
     position: fixed;
     right: 14px;
@@ -52,12 +59,13 @@
     box-shadow: 0 0 12px rgba(94, 234, 212, .6)
 }
 
+/* COMPANION: компактнее, чем было */
 .about-grid {
     display: grid;
-    grid-template-columns:minmax(0, 560px) minmax(0, 1fr);
-    gap: 60px;
+    grid-template-columns:minmax(0, 520px) minmax(0, 1fr);
+    gap: 44px;
     align-items: center;
-    padding: 64px 56px 40px;
+    padding: 48px 48px 30px;
     max-width: 1240px;
     margin: 0 auto;
     width: 100%
@@ -65,7 +73,7 @@
 
 .cat-scene {
     display: flex;
-    gap: 40px;
+    gap: 36px;
     align-items: flex-end;
     justify-content: center;
     position: relative
@@ -111,26 +119,6 @@
     inset: 0;
     pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(3, 12, 12, .3) 0 1px, transparent 1px 3px)
-}
-
-.cat-sweep {
-    position: absolute;
-    left: -6%;
-    right: -6%;
-    height: 38px;
-    top: -44px;
-    pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgba(141, 255, 158, .14), transparent);
-    animation: sweep 4.6s linear infinite
-}
-
-@keyframes sweep {
-    from {
-        top: -44px
-    }
-    to {
-        top: 110%
-    }
 }
 
 .cup-col {
@@ -193,16 +181,17 @@
 
 .cake-line {
     text-align: center;
-    padding: 0 24px 40px;
+    padding: 0 24px 34px;
     font-size: clamp(13px, 1.5vw, 16px);
     color: var(--ph-dim)
 }
 
+/* карточка: меньше паддинги, мельче текст, заголовок в одну строку */
 .card {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 22px;
-    padding: 52px 54px;
+    padding: 32px 36px;
     box-shadow: inset 0 0 50px rgba(94, 234, 212, .04)
 }
 
@@ -213,10 +202,20 @@
     line-height: 1.3
 }
 
+.card .h-line {
+    font-size: clamp(18px, 2.3vw, 27px);
+    margin-bottom: 16px;
+    white-space: nowrap
+}
+
 .card p {
     color: var(--soft);
-    line-height: 2.05;
-    font-size: clamp(15px, 1.6vw, 19px)
+    line-height: 1.8;
+    font-size: clamp(12.5px, 1.3vw, 15px)
+}
+
+.card p + p {
+    margin-top: 10px
 }
 
 .skills-panel {
@@ -310,8 +309,8 @@
 @media (max-width: 980px) {
     .about-grid {
         grid-template-columns:1fr;
-        gap: 44px;
-        padding: 70px 26px 30px
+        gap: 36px;
+        padding: 60px 26px 26px
     }
 
     .editor, .card, .skill-detail {
@@ -326,6 +325,10 @@
     .cat-scene {
         gap: 24px
     }
+
+    .card .h-line {
+        white-space: normal
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -337,14 +340,7 @@
         overflow-x: auto
     }
 
-    .cat-sweep, .cat {
+    .cat {
         animation: none
     }
-}
-
-.hero-tagline {
-    font-size: .5em;
-    line-height: 1.7;
-    display: inline-block;
-    padding-top: .4em
 }

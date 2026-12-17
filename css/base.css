@@ -463,21 +463,6 @@ html.snap .snap-sec {
     }
 }
 
-/* переключение каналов */
-.navfx {
-    position: fixed;
-    inset: 0;
-    z-index: 480;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .12s;
-    background: repeating-linear-gradient(0deg, rgba(94, 234, 212, .07) 0 2px, transparent 2px 5px), radial-gradient(ellipse at center, rgba(94, 234, 212, .12), rgba(2, 8, 8, .92))
-}
-
-.navfx.on {
-    opacity: 1
-}
-
 /* кикеры и рейки */
 .kicker {
     position: absolute;
@@ -582,7 +567,7 @@ html.snap .snap-sec {
 .fcl {
     display: flex;
     align-items: baseline;
-    font-size: clamp(18px, 2.6vw, 28px);
+    font-size: clamp(15px, 1.8vw, 20px);
     line-height: 2.3
 }
 
@@ -603,22 +588,31 @@ html.snap .snap-sec {
     text-underline-offset: 7px
 }
 
+/* три команды: лево · точный центр · право */
 .footer-cmds {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 24px 32px;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(15px, 2vw, 19px);
-    line-height: 1.4
+    display: grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items: baseline;
+    gap: 14px 20px;
+    flex: 1
+}
+
+.footer-cmds .cmd:nth-child(1) {
+    justify-self: start
+}
+
+.footer-cmds .cmd:nth-child(2) {
+    justify-self: center
+}
+
+.footer-cmds .cmd:nth-child(3) {
+    justify-self: end
 }
 
 .cmd {
-    padding: 16px 24px;
-    border-radius: 8px;
-    transition: all .15s;
-    min-width: 140px;
-    text-align: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: all .15s
 }
 
 .cmd:hover {
@@ -888,6 +882,15 @@ html.snap .snap-sec {
     .cl {
         line-height: 1.9
     }
+
+    .footer-cmds {
+        grid-template-columns:1fr;
+        justify-items: start
+    }
+
+    .footer-cmds .cmd:nth-child(1), .footer-cmds .cmd:nth-child(2), .footer-cmds .cmd:nth-child(3) {
+        justify-self: start
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -903,9 +906,5 @@ html.snap .snap-sec {
 
     .page-head, .panel:not(.reveal) {
         animation: none
-    }
-
-    .navfx {
-        transition: none
     }
 }
