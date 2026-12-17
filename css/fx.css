@@ -1,84 +1,77 @@
-/* ═══ переходы каналов, спящий режим, нижний кот, подсказка ═══ */
+/* ═══ бут, приход страницы без вспышки, сон, кот, подсказка, живая плашка ═══ */
 
-.chan-veil {
-    position: fixed;
-    inset: 0;
-    z-index: 62;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(2, 8, 8, .93);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .22s ease;
+/* сессия уже проходила загрузку — бут не отрисовывается вовсе */
+html.booted-before .boot {
+    display: none
 }
 
-.chan-veil.on {
-    opacity: 1;
-    pointer-events: auto
+/* приход после перехода: новая страница стартует тёмной,
+   пока модуль не поднял свою вуаль — без «моргания» светлым контентом */
+html {
+    background: #030c0c
 }
 
-.chan-veil.lite {
-    background: transparent
+html.pt-arrive {
+    background: #030c0c
 }
 
-.chan-veil.snap {
-    transition: none
+html.pt-arrive body {
+    visibility: hidden
 }
 
-.chan-box {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .25s, transform .25s
+/* ── плашка канала живая (модуль не трогаем, анимируем сверху) ──
+   бар заполняется ровно за фазу темноты (--pt-hold ставит связка),
+   поверх заливки бегут сегменты, текст и рамка мягко пульсируют */
+.pt-mark.on .pt-mark-bar i {
+    animation: pt-fill var(--pt-hold, 750ms) cubic-bezier(.3, .6, .4, 1) both,
+    pt-stripes 480ms linear infinite;
+    background-image: repeating-linear-gradient(90deg,
+    rgba(3, 12, 12, .55) 0 2px, transparent 2px 7px);
 }
 
-.chan-veil.on .chan-box {
-    opacity: 1;
-    transform: none
-}
-
-.chan-label {
-    color: var(--ph);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: .24em;
-    white-space: nowrap;
-    text-shadow: 0 0 14px rgba(94, 234, 212, .55);
-}
-
-.chan-bar {
-    margin-top: 11px;
-    height: 3px;
-    width: 172px;
-    background: rgba(94, 234, 212, .16);
-    position: relative;
-    overflow: hidden
-}
-
-.chan-bar i {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 0;
-    background: var(--ph);
-    box-shadow: 0 0 12px rgba(94, 234, 212, .85)
-}
-
-.chan-veil.fill .chan-bar i {
-    animation: chanFill .62s linear forwards
-}
-
-.chan-veil.done .chan-bar i {
-    width: 100%
-}
-
-@keyframes chanFill {
+@keyframes pt-fill {
     from {
-        width: 0
+        width: 3%
     }
     to {
         width: 100%
+    }
+}
+
+@keyframes pt-stripes {
+    from {
+        background-position: 0 0
+    }
+    to {
+        background-position: 14px 0
+    }
+}
+
+.pt-mark.on .pt-mark-text {
+    animation: pt-glow 1.1s ease-in-out infinite
+}
+
+@keyframes pt-glow {
+    0%, 100% {
+        opacity: .72;
+        text-shadow: 0 0 10px rgba(94, 234, 212, .25)
+    }
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 18px rgba(94, 234, 212, .6)
+    }
+}
+
+.pt-mark.on .pt-mark-bar {
+    animation: pt-edge 1.1s ease-in-out infinite
+}
+
+@keyframes pt-edge {
+    0%, 100% {
+        box-shadow: 0 0 6px rgba(94, 234, 212, .12)
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(94, 234, 212, .4)
     }
 }
 
@@ -237,32 +230,24 @@
         font-size: 13px;
         padding: 11px 14px
     }
-
-    .chan-label {
-        font-size: 12px;
-        letter-spacing: .18em
-    }
-
-    .chan-bar {
-        width: 140px
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .chan-veil, .chan-box {
-        transition: none
-    }
-
-    .chan-veil.fill .chan-bar i {
-        animation: none;
-        width: 100%
-    }
-
     .idle-z, .acat-z {
         animation: none
     }
 
     .idle-ov, .hint-banner, .acat {
         transition: none
+    }
+
+    .pt-mark.on .pt-mark-bar i,
+    .pt-mark.on .pt-mark-text,
+    .pt-mark.on .pt-mark-bar {
+        animation: none
+    }
+
+    .pt-mark.on .pt-mark-bar i {
+        width: 100%
     }
 }

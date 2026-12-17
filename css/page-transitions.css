@@ -1,0 +1,50 @@
+/* ═══════════════════════════════════════════════════════════════
+ПЕРЕХОДЫ ПО СТРАНИЦАМ · ядро стилей
+цифровой тёмный шум → полностью тёмный экран → проявление
+всё скоупится под .pt-*, чужие стили не затрагиваются
+═══════════════════════════════════════════════════════════════ */
+.pt-veil{
+--pt-void:#030c0c;
+--pt-ph:#5eead4;
+--pt-dim:#2b8f83;
+--pt-edge:#1b5a54;
+--pt-soft:#a8c8c0;
+--pt-open:320ms;
+position:fixed; inset:0; z-index:9000;
+pointer-events:none; visibility:hidden;
+contain:layout paint style;
+}
+.pt-veil::after{
+content:""; position:absolute; inset:0;
+background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 3px);
+opacity:.55;
+}
+.pt-veil.pt-no-scan::after{display:none}
+.pt-noise{position:absolute;inset:0;width:100%;height:100%;opacity:0;image-rendering:pixelated}
+.pt-dark{position:absolute;inset:0;background:var(--pt-void);opacity:0}
+.pt-mark{
+position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+display:flex;flex-direction:column;align-items:center;gap:11px;
+opacity:0;transition:opacity .12s;
+font:400 12.5px/1 "JetBrains Mono","Cascadia Code",Consolas,monospace;
+letter-spacing:.2em;color:var(--pt-dim);white-space:nowrap;
+}
+.pt-mark.on{opacity:1}
+.pt-veil.pt-no-mark .pt-mark{display:none}
+.pt-mark-bar{display:block;width:154px;height:5px;border:1px solid var(--pt-edge);padding:1px}
+.pt-mark-bar i{display:block;height:100%;width:0;background:var(--pt-dim);box-shadow:0 0 8px color-mix(in srgb,var(--pt-ph) 35%,transparent)}
+.pt-line{
+position:absolute;left:0;right:0;top:0;height:2px;opacity:0;
+background:linear-gradient(90deg,transparent,
+color-mix(in srgb,var(--pt-ph) 45%,transparent),
+color-mix(in srgb,var(--pt-soft) 35%,transparent),
+color-mix(in srgb,var(--pt-ph) 45%,transparent),transparent);
+}
+.pt-line.run{animation:pt-sweep var(--pt-open,320ms) ease-out}
+@keyframes pt-sweep{0%{opacity:.85;top:0}100%{opacity:0;top:100vh}}
+.pt-veil.pt-no-sweep .pt-line{display:none}
+.pt-page[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+.pt-line.run{animation:none}
+.pt-mark{transition:none}
+}

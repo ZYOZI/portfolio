@@ -3,8 +3,6 @@ const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAGE = document.body.dataset.page;
-const PAGE_FILES = ['index.html', 'about.html', 'skills.html', 'projects.html', 'contacts.html', 'konami.html'];
-const PAGE_RU = ['главная', 'обо мне', 'навыки', 'проекты', 'контакты', 'секрет'];
 let baseTitle = document.title;
 
 function measure() {
@@ -122,86 +120,28 @@ if ($('coffeePre')) {
     if (!RM) setInterval(drawSteam, 450);
 }
 
-/* ═══ переход «канал NN · имя»: затемнение + прогресс ═══ */
-const veil = document.createElement('div');
-veil.className = 'chan-veil';
-veil.innerHTML = '<div class="chan-box"><div class="chan-label"></div><div class="chan-bar"><i></i></div></div>';
-document.body.appendChild(veil);
-const veilLabel = veil.querySelector('.chan-label');
-
-function chanIndex(file) {
-    return Math.max(0, PAGE_FILES.indexOf(file));
-}
-
-function chanText(file) {
-    const i = chanIndex(file);
-    return '> канал 0' + (i + 1) + ' · ' + PAGE_RU[i];
-}
-
-let navigating = false;
-
-function navTo(href) {
-    if (RM) {
-        location.href = href;
-        return;
-    }
-    if (navigating) return;
-    navigating = true;
-    const file = href.split('/').pop() || 'index.html';
-    try {
-        sessionStorage.setItem('v_nav', file);
-    } catch (e) {
-    }
-    veilLabel.textContent = chanText(file);
-    veil.classList.remove('lite', 'done', 'snap');
-    veil.classList.add('on');
-    requestAnimationFrame(() => veil.classList.add('fill'));
-    setTimeout(() => {
-        location.href = href;
-    }, 860);
-}
-
-document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-nav]');
-    if (!a) return;
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || a.target === '_blank') return;
-    e.preventDefault();
-    navTo(href);
-});
-(function channelIn() {
-    const file = location.pathname.split('/').pop() || 'index.html';
-    let dest = null;
-    try {
-        dest = sessionStorage.getItem('v_nav');
-        sessionStorage.removeItem('v_nav');
-    } catch (e) {
-    }
-    if (dest && !RM) {
-        veilLabel.textContent = chanText(file);
-        veil.classList.add('snap', 'on', 'done');
-        requestAnimationFrame(() => {
-            veil.classList.remove('snap');
-            setTimeout(() => veil.classList.remove('on'), 300);
-            setTimeout(() => veil.classList.remove('done', 'fill'), 760);
-        });
-    } else if (!RM) {
-        veilLabel.textContent = chanText(file);
-        veil.classList.add('lite');
-        setTimeout(() => {
-            veil.classList.add('on', 'fill');
-            setTimeout(() => {
-                veil.classList.remove('on');
-                setTimeout(() => veil.classList.remove('lite', 'fill', 'done'), 500);
-            }, 1100);
-        }, 1200);
-    }
-})();
-
-/* загрузка: один раз за сессию */
+/* загрузка: полный прогон только первый раз за сессию.
+   Повторные входы между переходами не рисуют «CONNECTING» вообще. */
 const SEGS = 22;
 (function initBoot() {
+    let skipped = false;
+    try {
+        skipped = sessionStorage.getItem('v_booted') === '1';
+    } catch (e) {
+    }
+    if (skipped) {
+        const b = $('boot');
+        if (b) b.remove();
+        document.documentElement.classList.remove('booting');
+        const bb = $('build');
+        if (bb) {
+            bb.textContent = '✓ build passing';
+            bb.className = 'st-green';
+        }
+        window.V_BOOT_DONE = true;
+        document.dispatchEvent(new CustomEvent('v:boot'));
+        return;
+    }
     const bar = $('bootBar');
     for (let i = 0; i < SEGS; i++) {
         const s = document.createElement('div');
@@ -209,37 +149,6 @@ const SEGS = 22;
         bar.appendChild(s);
     }
     const segs = bar.children;
-
-    function finish() {
-        for (const s of segs) s.classList.add('on');
-        $('bootPct').textContent = '100%';
-        $('bootTitle').textContent = 'CONNECTED';
-        $('boot').classList.add('done');
-        document.documentElement.classList.remove('booting');
-        setTimeout(() => {
-            const b = $('boot');
-            if (b) b.remove();
-        }, 600);
-        const b = $('build');
-        b.textContent = '✓ build passing';
-        b.className = 'st-green';
-        try {
-            sessionStorage.setItem('v_booted', '1');
-        } catch (e) {
-        }
-        window.V_BOOT_DONE = true;
-        document.dispatchEvent(new CustomEvent('v:boot'));
-    }
-
-    let skipped = false;
-    try {
-        skipped = sessionStorage.getItem('v_booted') === '1';
-    } catch (e) {
-    }
-    if (skipped) {
-        finish();
-        return;
-    }
     document.documentElement.classList.add('booting');
     let bootSkip = false;
     const skip = () => {
@@ -263,7 +172,23 @@ const SEGS = 22;
         $('bootTitle').textContent = 'CONNECTED';
         await sleep(bootSkip ? 120 : 420);
         removeEventListener('keydown', escB);
-        finish();
+        $('boot').classList.add('done');
+        document.documentElement.classList.remove('booting');
+        setTimeout(() => {
+            const b = $('boot');
+            if (b) b.remove();
+        }, 600);
+        const bb = $('build');
+        if (bb) {
+            bb.textContent = '✓ build passing';
+            bb.className = 'st-green';
+        }
+        try {
+            sessionStorage.setItem('v_booted', '1');
+        } catch (e) {
+        }
+        window.V_BOOT_DONE = true;
+        document.dispatchEvent(new CustomEvent('v:boot'));
     })();
 })();
 
@@ -446,7 +371,7 @@ function runMatrix() {
     setTimeout(end, 7000);
 }
 
-/* konami code + цифры */
+/* konami code */
 const SEQ = ['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'b', 'a'];
 let kIdx = 0;
 
@@ -475,10 +400,6 @@ document.addEventListener('keydown', e => {
     if (tok) {
         if (PAGE === 'konami' || kIdx > 0) e.preventDefault();
         feed(tok);
-    }
-    if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const f = PAGE_FILES[+e.key - 1];
-        if (f && !location.pathname.endsWith(f)) navTo(f);
     }
 });
 
