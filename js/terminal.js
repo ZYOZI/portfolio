@@ -444,7 +444,7 @@
                 await task('проверка прав', 2400, 'Test-Permission -Role recruiter', ['Проверка прав', 'Валидация оффера', 'Выдача доступа']);
                 print('ACCESS GRANTED', 't-huge');
                 await beat(260);
-                await typePrint(CONTENT.short + ' открыт к предложениям: ' + CONTENT.contacts.email, '', 10);
+                await typePrint(CONTENT.short + ' открыт к предложениям tg ' + CONTENT.contacts.telegram, '', 10);
                 await beat(160);
                 kv('формат', CONTENT.job.format);
                 kv('локация', CONTENT.job.location);

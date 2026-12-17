@@ -9,16 +9,19 @@ const LEVELS = {
 };
 
 const CONTENT = {
-    name: 'Владимир Золотов',
+    name: 'Vladimir Zolotov',
     short: 'Володя',
     role: 'Java Developer',
-    heroTagline: '// 4 года 2 месяца в проде · Java-бэкенд · курс на AI-инженерию',
     about: {
-        t1: 'Бэкенд-инженер',
-        t2: 'из Ростелекома',
+        t1: 'Привет!',
+        t2: 'Я Володя.',
         experience: 'Ростелеком, май 2022 — июнь 2026 · 4 года 2 месяца',
         education: 'МФЮА, информатика и ВТ, 2025',
-        text: 'Четыре года в бэкенде Ростелекома: микросервисы для Wink, ВК Tech, РСХБ, Газпрома и Банка Авангард. Проектировал REST API и описывал контракты в OpenAPI. Ускорил два процесса на 80%, ключевые endpoints на 5–20%, сократил техдолг на 20% и перевёл два модуля на Spring Boot. Делаю Code Review и считаю документацию частью работы.',
+        text: 'Четыре года разбирал enterprise-бэкенд на части и собирал обратно — уже быстрее. ' +
+            'Микросервисы в Ростелекоме, Java и Spring Boot 3, PostgreSQL, Kafka, Docker, Kubernetes. ' +
+            'Два процесса ускорил на 80%, техдолг сократил на 20%. Сейчас строю мост в AI: RAG-бот, LLM API, ' +
+            'эмбеддинги и pgvector. Верю, что легаси — это не приговор, а список задач. Кофе на столе, ' +
+            'кот на клавиатуре, спринт закрывается вовремя.',
         now: 'Создаю игру, бота, улучшаю сайт портфолио и пью кофе'
     },
     job: {
@@ -27,8 +30,8 @@ const CONTENT = {
         format: 'полная занятость · удалённый формат'
     },
     contacts: {
-        telegram: '',
-        email: 'vvvovcan@mail.ru',
+        telegram: '@ZY0ZIK',
+        email: 'vovcan283@gmail.com',
         github: 'github.com/ZYOZI'
     },
     skills: {
@@ -52,7 +55,7 @@ const CONTENT = {
             desc: 'Функциональная обработка коллекций: map/filter/reduce, parallel.'
         },
         spring: {
-            label: 'Spring Boot 3 (Core, Data, Security)',
+            label: 'Spring Boot 3',
             level: 'advanced',
             pct: 88,
             desc: 'Core, Data, Security. Автоконфигурация, стартеры, production-ready сервисы.'
@@ -184,7 +187,10 @@ const CONTENT = {
             desc: 'Читаю документацию и профессиональную литературу.'
         }
     },
-    skillOrder: ['java', 'javase', 'streamapi', 'spring', 'jdbc', 'rest', 'openapi', 'postgres', 'sql', 'liquibase', 'kafka', 'docker', 'compose', 'maven', 'gitlabci', 'cicd', 'json', 'xml', 'codereview', 'techdoc', 'confluence', 'jira', 'hibernate', 'k8s', 'jenkins', 'git', 'github', 'microservices', 'integration', 'swagger', 'junit', 'mockito', 'tdd', 'python', 'gradle', 'ai', 'prompt', 'english'],
+    skillOrder: ['java', 'javase', 'streamapi', 'spring', 'jdbc', 'rest', 'openapi', 'postgres', 'sql', 'liquibase',
+        'kafka', 'docker', 'compose', 'maven', 'gitlabci', 'cicd', 'json', 'xml', 'codereview', 'techdoc',
+        'confluence', 'jira', 'hibernate', 'k8s', 'jenkins', 'git', 'github', 'microservices', 'integration',
+        'swagger', 'junit', 'mockito', 'tdd', 'python', 'gradle', 'ai', 'prompt', 'english'],
     projects: [
         {
             name: 'regeneration-game',
