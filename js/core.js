@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PAGE = document.body.dataset.page;
+const PAGE = document.body.dataset.current || document.body.dataset.page;
 let baseTitle = document.title;
 
 function measure() {
