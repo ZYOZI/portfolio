@@ -81,7 +81,7 @@ function animateBar(el, pct) {
     barJobs.add(el._t);
 }
 
-/* кофе (общий счётчик для main и konami) */
+/* кофе */
 const CUP = [' ........', ' |      |]', ' \\      /', "  `----'"];
 const STEAM = [['  ( (', '   ) )'], ['   ( (', '    ) )'], ['    ) )', '   ( ('], ['   ) )', '  ( (']];
 let steamI = 0, brewN = +localStorage.getItem('v_coffee') || 0;
@@ -212,18 +212,47 @@ $('godBadge').addEventListener('click', () => {
 });
 if (PAGE !== 'main') $('secind').hidden = true;
 
-/* переключение каналов */
+/* ═══ CRT-переход между страницами (замедленный) ═══ */
 const fx = document.createElement('div');
-fx.className = 'navfx';
+fx.className = 'crtfx';
+fx.innerHTML = '<div class="crtfx-static"></div><div class="crtfx-roll"></div><div class="crtfx-line"></div>';
 document.body.appendChild(fx);
+
+const osd = document.createElement('div');
+osd.className = 'chan-osd';
+document.body.appendChild(osd);
+let osdT;
+
+function showOSD(text, ms) {
+    osd.textContent = text;
+    osd.classList.add('on');
+    clearTimeout(osdT);
+    osdT = setTimeout(() => osd.classList.remove('on'), ms);
+}
+
+function chanNum(file) {
+    return Math.max(0, PAGE_FILES.indexOf(file)) + 1;
+}
+
+let navigating = false;
 
 function navTo(href) {
     if (RM) {
         location.href = href;
         return;
     }
+    if (navigating) return;
+    navigating = true;
+    try {
+        sessionStorage.setItem('v_nav', '1');
+    } catch (e) {
+    }
+    showOSD('> канал 0' + chanNum(href.split('/').pop()), 900);
     fx.classList.add('on');
-    setTimeout(() => location.href = href, 170);
+    document.documentElement.classList.add('crt-out');
+    setTimeout(() => {
+        location.href = href;
+    }, 560);
 }
 
 document.addEventListener('click', e => {
@@ -236,11 +265,53 @@ document.addEventListener('click', e => {
     navTo(href);
 });
 
+/* включение кинескопа при входе + канал-OSD */
+(function powerOn() {
+    let nav = false, booted = false;
+    try {
+        nav = sessionStorage.getItem('v_nav') === '1';
+        sessionStorage.removeItem('v_nav');
+        booted = sessionStorage.getItem('v_booted') === '1';
+    } catch (e) {
+    }
+    const file = location.pathname.split('/').pop() || 'index.html';
+    if (nav && booted && !RM) {
+        document.documentElement.classList.add('crt-in');
+        fx.classList.add('on');
+        setTimeout(() => {
+            document.documentElement.classList.remove('crt-in');
+            fx.classList.remove('on');
+        }, 660);
+        setTimeout(() => showOSD('> канал 0' + chanNum(file), 1600), 260);
+    } else {
+        setTimeout(() => showOSD('> канал 0' + chanNum(file), 1600), 900);
+    }
+})();
+
+/* спящий режим */
+(function idleSleep() {
+    const ov = document.createElement('div');
+    ov.className = 'idle-ov';
+    ov.innerHTML = '<span class="idle-z">z Z</span><span class="idle-t">спящий режим · двинь мышью или нажми клавишу</span>';
+    document.body.appendChild(ov);
+    let t;
+
+    function wake() {
+        ov.classList.remove('on');
+        clearTimeout(t);
+        t = setTimeout(() => ov.classList.add('on'), 60000);
+    }
+
+    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(ev => addEventListener(ev, wake, {passive: true}));
+    wake();
+})();
+
 /* resume */
 function downloadResume() {
     const c = CONTENT, L = [];
     L.push('='.repeat(46), '  ' + c.name.toUpperCase() + ' — ' + c.role.toUpperCase(), '='.repeat(46), '', 'КОНТАКТЫ');
-    L.push('  telegram : ' + c.contacts.telegram, '  email    : ' + c.contacts.email, '  github   : ' + c.contacts.github, '', 'НАВЫКИ');
+    L.push('  telegram : ' + c.contacts.telegram, '  email    : ' + c.contacts.email, '  github   : ' + c.contacts.github, '', 'ОПЫТ');
+    L.push('  ' + c.about.experience, '', 'НАВЫКИ');
     ['advanced', 'mid', 'basic'].forEach(lv => {
         L.push('  [' + LEVELS[lv].ru + ']');
         CONTENT.skillOrder.filter(id => CONTENT.skills[id].level === lv).forEach(id => {
@@ -250,7 +321,7 @@ function downloadResume() {
     });
     L.push('', 'ПРОЕКТЫ');
     c.projects.forEach(p => L.push('  * ' + p.name + ' [' + p.status + ']', '    ' + p.stack.join(', '), '    ' + p.repo));
-    L.push('', '— сгенерировано портфолио-терминалом ☕');
+    L.push('', 'СЕЙЧАС', '  ' + c.about.now, '', '— сгенерировано портфолио-терминалом ☕');
     const blob = new Blob([L.join('\n')], {type: 'text/plain;charset=utf-8'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -269,7 +340,7 @@ document.querySelectorAll('[data-resume]').forEach(a => a.addEventListener('clic
     downloadResume();
 }));
 
-/* budда + matrix */
+/* будда + matrix */
 function buddhaSVG() {
     return '<svg class="buddha-svg" viewBox="0 0 220 224" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<circle cx="110" cy="92" r="62" stroke="#f2b63c" stroke-opacity=".45" stroke-width="2"/>' +
@@ -371,7 +442,7 @@ function runMatrix() {
     setTimeout(end, 7000);
 }
 
-/* konami code */
+/* konami code + цифры */
 const SEQ = ['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'b', 'a'];
 let kIdx = 0;
 
@@ -462,33 +533,3 @@ document.addEventListener('visibilitychange', () => {
 console.log('%c☕ portfolio.jar — запущен', 'color:#f2b63c;font-size:15px;font-weight:bold');
 console.log('%cpsst… ↑ ↑ ↓ ↓ ← → ← → B A', 'color:#5eead4');
 console.log('%c七転び八起き', 'color:#f2b63c;font-size:13px');
-
-/* ═══ канал-OSD и спящий режим ═══ */
-(function () {
-    const file = location.pathname.split('/').pop() || 'index.html';
-    const n = Math.max(0, PAGE_FILES.indexOf(file)) + 1;
-    const osd = document.createElement('div');
-    osd.className = 'chan-osd';
-    osd.textContent = '> канал 0' + n;
-    document.body.appendChild(osd);
-    requestAnimationFrame(() => osd.classList.add('on'));
-    setTimeout(() => {
-        osd.classList.remove('on');
-        setTimeout(() => osd.remove(), 600);
-    }, 1500);
-
-    const ov = document.createElement('div');
-    ov.className = 'idle-ov';
-    ov.innerHTML = '<span class="idle-z">z Z</span><span class="idle-t">спящий режим · двинь мышью или нажми клавишу</span>';
-    document.body.appendChild(ov);
-    let t;
-
-    function wake() {
-        ov.classList.remove('on');
-        clearTimeout(t);
-        t = setTimeout(() => ov.classList.add('on'), 60000);
-    }
-
-    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(ev => addEventListener(ev, wake, {passive: true}));
-    wake();
-})();
