@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        try{
+            if(sessionStorage.getItem('v_booted')==='1')document.documentElement.classList.add('booted-before');
+            if(sessionStorage.getItem('v_ptnav'))document.documentElement.classList.add('pt-arrive');
+        }catch(e){}
+    </script>
     <title>Projects — Vladimir</title>
     <meta name="description" content="Projects — Vladimir, Java Developer">
     <link rel="icon"
@@ -15,6 +21,7 @@
     <link rel="stylesheet" href="css/projects.css">
     <link rel="stylesheet" href="css/terminal.css">
     <link rel="stylesheet" href="css/fx.css">
+    <link rel="stylesheet" href="css/page-transitions.css">
 </head>
 <body data-page="projects">
 
@@ -88,5 +95,7 @@
 <script src="js/projects.js"></script>
 <script src="js/terminal.js"></script>
 <script src="js/cat.js"></script>
+<script src="js/page-transitions.js"></script>
+<script src="js/transitions-wire.js"></script>
 </body>
 </html>
