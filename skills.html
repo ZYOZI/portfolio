@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skills — Vladimir</title>
-<meta name="description" content="Skills — дерево навыков Vladimir, Java Developer">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/skills.css">
-  <link rel="stylesheet" href="css/terminal.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills — Vladimir</title>
+    <meta name="description" content="Skills — дерево навыков Vladimir, Java Developer">
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="css/terminal.css">
 </head>
 <body data-page="skills">
 
@@ -21,88 +23,98 @@
 <div class="vig" aria-hidden="true"></div>
 
 <div class="boot" id="boot">
-  <div class="boot-kanji">接続中</div>
-  <div class="boot-title" id="bootTitle">CONNECTING</div>
-  <div class="boot-bar" id="bootBar"></div>
-  <div class="boot-scale"><span id="bootPct">0%</span><span>100%</span></div>
-  <div class="boot-log" id="bootLog">&gt; handshake…</div>
+    <div class="boot-kanji">接続中</div>
+    <div class="boot-title" id="bootTitle">CONNECTING</div>
+    <div class="boot-bar" id="bootBar"></div>
+    <div class="boot-scale"><span id="bootPct">0%</span><span>100%</span></div>
+    <div class="boot-log" id="bootLog">&gt; handshake…</div>
 </div>
 
 <div class="tabsbar" id="tabsbar">
-  <nav class="tabs wrap" aria-label="Страницы">
-    <a class="tab" href="index.html" data-page="main" data-nav>Main</a>
-    <a class="tab" href="about.html" data-page="about" data-nav>About</a>
-    <a class="tab" href="skills.html" data-page="skills" data-nav>Skills</a>
-    <a class="tab" href="projects.html" data-page="projects" data-nav>Projects</a>
-    <a class="tab" href="contacts.html" data-page="contacts" data-nav>Contacts</a>
-    <a class="tab" href="konami.html" data-page="konami" data-nav><span id="tabStar" hidden>★ </span>Konami</a>
-  </nav>
+    <nav class="tabs wrap" aria-label="Страницы">
+        <a class="tab" href="index.html" data-page="main" data-nav>Main</a>
+        <a class="tab" href="about.html" data-page="about" data-nav>About</a>
+        <a class="tab" href="skills.html" data-page="skills" data-nav>Skills</a>
+        <a class="tab" href="projects.html" data-page="projects" data-nav>Projects</a>
+        <a class="tab" href="contacts.html" data-page="contacts" data-nav>Contacts</a>
+        <a class="tab" href="konami.html" data-page="konami" data-nav><span id="tabStar" hidden>★ </span>Konami</a>
+    </nav>
 </div>
 
 <main class="wrap">
-  <div class="page-head"><span class="prompt">&gt; </span><span class="gold glow">Skills</span> <span class="muted">// дерево навыков</span></div>
-
-  <div class="panel skills-toolbar">
-    <div class="st-cmd"><span class="cm">$</span> tree --levels <span class="muted" id="cmdEcho">--sort=default --level=all</span></div>
-    <div class="st-row">
-      <div class="chips" id="lvlChips" role="group" aria-label="Фильтр по уровню">
-        <button class="chip active" data-lvl="all">все <span data-count="all"></span></button>
-        <button class="chip" data-lvl="advanced">продвинутый <span data-count="advanced"></span></button>
-        <button class="chip" data-lvl="mid">средний <span data-count="mid"></span></button>
-        <button class="chip" data-lvl="basic">базовый <span data-count="basic"></span></button>
-      </div>
-      <label class="st-sort">--sort:
-        <select id="sortSel" aria-label="Сортировка">
-          <option value="default">по умолчанию</option>
-          <option value="pct-desc">по убыванию %</option>
-          <option value="pct-asc">по возрастанию %</option>
-          <option value="name">по имени А→Я</option>
-        </select>
-      </label>
+    <div class="page-head"><span class="prompt">&gt; </span><span class="gold glow">Skills</span> <span class="muted">// дерево навыков</span>
     </div>
-    <div class="st-row2">
-      <label class="grep"><span class="cm">$ grep</span><input id="skillSearch" type="text" placeholder="имя навыка…" autocomplete="off" spellcheck="false"></label>
-      <span class="muted" id="foundCount"></span>
+
+    <div class="panel skills-toolbar">
+        <div class="st-cmd"><span class="cm">$</span> tree --levels <span class="muted" id="cmdEcho">--sort=default --level=all</span>
+        </div>
+        <div class="st-row">
+            <div class="chips" id="lvlChips" role="group" aria-label="Фильтр по уровню">
+                <button class="chip active" data-lvl="all">все <span data-count="all"></span></button>
+                <button class="chip" data-lvl="advanced">продвинутый <span data-count="advanced"></span></button>
+                <button class="chip" data-lvl="mid">средний <span data-count="mid"></span></button>
+                <button class="chip" data-lvl="basic">базовый <span data-count="basic"></span></button>
+            </div>
+            <label class="st-sort">--sort:
+                <select id="sortSel" aria-label="Сортировка">
+                    <option value="default">по умолчанию</option>
+                    <option value="pct-desc">по убыванию %</option>
+                    <option value="pct-asc">по возрастанию %</option>
+                    <option value="name">по имени А→Я</option>
+                </select>
+            </label>
+        </div>
+        <div class="st-row2">
+            <label class="grep"><span class="cm">$ grep</span><input id="skillSearch" type="text"
+                                                                     placeholder="имя навыка…" autocomplete="off"
+                                                                     spellcheck="false"></label>
+            <span class="muted" id="foundCount"></span>
+        </div>
     </div>
-  </div>
 
-  <div class="panel">
-    <pre class="tree" id="tree"></pre>
-    <div class="tree-empty" id="treeEmpty" hidden>grep: совпадений нет<button class="lnk teal" id="resetFilters">[сбросить фильтры]</button></div>
-  </div>
+    <div class="panel">
+        <pre class="tree" id="tree"></pre>
+        <div class="tree-empty" id="treeEmpty" hidden>grep: совпадений нет
+            <button class="lnk teal" id="resetFilters">[сбросить фильтры]</button>
+        </div>
+    </div>
 
-  <div class="panel footer-panel">
-    <div class="footer-inner">
-      <div class="fcl"><span class="fln">1</span><span><span class="cm">$ </span><span class="err" id="whatnext"></span></span></div>
-      <div class="fcl"><span class="fln">2</span>
-        <span class="footer-cmds">
+    <div class="panel footer-panel">
+        <div class="footer-inner">
+            <div class="fcl"><span class="fln">1</span><span><span class="cm">$ </span><span class="err"
+                                                                                             id="whatnext"></span></span>
+            </div>
+            <div class="fcl"><span class="fln">2</span>
+                <span class="footer-cmds">
           <a class="cmd" href="projects.html" data-nav>[view --<span class="teal u">projects</span>]</a>
           <a class="cmd" href="#" data-resume>[download --<span class="gold u">resume</span>]</a>
           <a class="cmd" href="contacts.html" data-nav>[contact --<span class="purple u">me</span>]</a>
         </span>
-      </div>
+            </div>
+        </div>
     </div>
-  </div>
 </main>
 
 <div class="statusbar">
-  <div class="sb-left">
-    <span>⎇ main</span>
-    <span id="build" class="st-gold">… compiling</span>
-    <span id="godBadge" hidden title="klik">★ god mode</span>
-  </div>
-  <div class="sb-right">
-    <span class="jp-label sm-hide">接続安定</span>
-    <span id="secind" class="sm-hide">block 1/4</span>
-    <span id="lncol">Ln 1, Col 1</span>
-    <span class="sm-hide">UTF-8</span>
-    <span class="sm-hide">Java</span>
-    <span id="clock"></span>
-  </div>
+    <div class="sb-left">
+        <span>⎇ main</span>
+        <span id="build" class="st-gold">… compiling</span>
+        <span id="godBadge" hidden title="klik">★ god mode</span>
+    </div>
+    <div class="sb-right">
+        <span class="jp-label sm-hide">接続安定</span>
+        <span id="secind" class="sm-hide">block 1/4</span>
+        <span id="lncol">Ln 1, Col 1</span>
+        <span class="sm-hide">UTF-8</span>
+        <span class="sm-hide">Java</span>
+        <span id="clock"></span>
+    </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<noscript><div style="padding:20px;text-align:center">Для сайта нужен включённый JavaScript.</div></noscript>
+<noscript>
+    <div style="padding:20px;text-align:center">Для сайта нужен включённый JavaScript.</div>
+</noscript>
 
 <script src="js/content.js"></script>
 <script src="js/core.js"></script>
