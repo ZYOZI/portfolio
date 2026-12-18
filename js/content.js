@@ -33,6 +33,7 @@ const CONTENT = {
     contacts: {
         telegram: '@ZY0ZIK',
         email: 'vovcan283@gmail.com',
+        phone: '+7 (991) 661-14-38',
         github: 'github.com/ZYOZI',
         vk: 'vk.com/zyozi',
         discord: 'zyoz_02'
