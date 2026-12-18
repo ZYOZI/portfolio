@@ -26,13 +26,13 @@
     color: var(--ph)
 }
 
-/* глазки */
+/* глазки: компактный блок */
 .eyes-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
-    min-height: 150px;
+    gap: 26px;
+    min-height: 96px;
     flex-wrap: wrap
 }
 
@@ -63,7 +63,7 @@
     transform: scaleY(.08)
 }
 
-/* рамка под дефолтную гифку: терминальный.viewport со сканлайнами */
+/* рамка под дефолтную гифку */
 .wf-frame {
     position: relative;
     overflow: hidden;
@@ -101,19 +101,19 @@
     border-radius: 8px
 }
 
-/* typer / cake / danger */
+/* stdout: компактный блок */
 .typer-line {
-    font-size: clamp(15px, 2vw, 20px);
-    min-height: 4.2em;
+    font-size: clamp(14px, 1.7vw, 17px);
+    min-height: 2.6em;
     color: var(--soft)
 }
 
 .cake-btn {
-    margin-top: 18px;
+    margin-top: 14px;
     color: var(--amber);
     border: 1px solid #6b4d12;
     border-radius: 10px;
-    padding: 10px 22px;
+    padding: 9px 20px;
     transition: all .2s
 }
 
@@ -122,9 +122,10 @@
     box-shadow: 0 0 14px rgba(242, 182, 60, .25)
 }
 
+/* do_not_press: большой полигон для убегающей кнопки */
 .danger-zone {
     position: relative;
-    height: 180px
+    height: 320px
 }
 
 .danger-btn {
@@ -135,7 +136,8 @@
     color: var(--red);
     border: 1px solid #6b2333;
     border-radius: 10px;
-    padding: 11px 24px;
+    padding: 12px 26px;
+    font-size: 15px;
     transition: left .18s, top .18s;
     background: rgba(30, 6, 12, .7)
 }
@@ -187,6 +189,10 @@
     .prank {
         padding-left: 26px;
         padding-right: 26px
+    }
+
+    .danger-zone {
+        height: 240px
     }
 }
 

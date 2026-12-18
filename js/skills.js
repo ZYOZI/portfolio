@@ -56,7 +56,7 @@ function renderTree() {
             const lastS = si === g.items.length - 1;
             const pre = (lastG ? '    ' : '│   ') + (lastS ? '└── ' : '├── ');
             html += '<span class="cm">' + pre + '</span>' + s.label.padEnd(width) +
-                '  <span class="tbar lv-' + g.lv + '" data-pct="' + s.pct + '">░░░░░░░░░░</span>' +
+                '  <span class="tbar lv-' + g.lv + '" data-pct="' + s.pct + '">░░░░░░░░░░░░░░░░░░░░</span>' +
                 ' <span class="pct">' + s.pct + '%</span>\n';
         });
     });

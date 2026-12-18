@@ -32,7 +32,9 @@ const CONTENT = {
     contacts: {
         telegram: '@ZY0ZIK',
         email: 'vovcan283@gmail.com',
-        github: 'github.com/ZYOZI'
+        github: 'github.com/ZYOZI',
+        vk: 'vk.com/zyozi',
+        discord: 'zyoz_02'
     },
     skills: {
         /* ── продвинутый ── */
@@ -195,9 +197,7 @@ const CONTENT = {
         {
             name: 'regeneration-game',
             status: 'wip',
-            desc: '2D top-down RPG на Java и LibGDX. Прототип по мотивам визуальной новеллы\n' +
-                '«Перерождение»: герой Рэйзор попадает в иной мир и проходит путь\n' +
-                'от ученика Тени до воина.',
+            desc: '2D top-down RPG на Java и LibGDX. Прототип по мотивам визуальной новеллы «Перерождение»: герой Рэйзор попадает в иной мир и проходит путь от ученика Тени до воина.',
             stack: ['Java', 'Swing', 'JSON'],
             code: 'https://github.com/ZYOZI/regeneration-game',
             demo: '#',
@@ -220,6 +220,15 @@ const CONTENT = {
             code: '#',
             demo: '#',
             repo: 'github.com/ZYOZI/rag-bot'
+        },
+        {
+            name: 'regeneration-game-site',
+            status: 'wip',
+            desc: 'Лендинг-спутник игры «Перерождение»: синопсис мира, галерея скриншотов и dev-лог команды. Чистый HTML/CSS/JS без сборки — в одном CRT-стиле с этим портфолио.',
+            stack: ['HTML', 'CSS', 'JavaScript'],
+            code: 'https://github.com/ZYOZI/RegenerationGameSite',
+            demo: '#',
+            repo: 'github.com/ZYOZI/RegenerationGameSite'
         }
     ]
 };
