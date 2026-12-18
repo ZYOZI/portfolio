@@ -12,6 +12,7 @@ const CONTENT = {
     name: 'Vladimir Zolotov',
     short: 'Володя',
     role: 'Java Developer',
+    resumeUrl: 'assets/vladimir-zolotov-resume.pdf',
     about: {
         t1: 'Привет! ',
         t2: 'Я Володя',

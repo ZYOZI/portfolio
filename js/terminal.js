@@ -417,7 +417,7 @@
             desc: 'скачать резюме', run: async () => {
                 await task('резюме', 1900, 'Export-Resume -Format txt', ['Сбор данных', 'Сборка документа', 'Запись файла']);
                 downloadResume();
-                print(CONTENT.resumeUrl.split('/').pop() + ' — сохранён в загрузки', 't-ok');
+                print(resumeFileName() + ' — сохранён в загрузки', 't-ok');
                 actions([['скачать ещё раз', () => downloadResume(), 'gold']]);
             }
         },

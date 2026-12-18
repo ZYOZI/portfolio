@@ -235,11 +235,13 @@ if (PAGE !== 'main') $('secind').hidden = true;
     wake();
 })();
 
-/* резюме: скачиваем готовый PDF из assets */
-function downloadResume() {
-    const file = CONTENT.resumeUrl.split('/').pop();
+/* резюме: скачиваем готовый PDF из assets (путь с фолбэком) */
+const RESUME_URL = CONTENT.resumeUrl || 'assets/vladimir-zolotov-resume.pdf';
+function resumeFileName(){ return RESUME_URL.split('/').pop(); }
+function downloadResume(){
+    const file = resumeFileName();
     const a = document.createElement('a');
-    a.href = CONTENT.resumeUrl;
+    a.href = RESUME_URL;
     a.download = file;
     document.body.appendChild(a);
     a.click();
