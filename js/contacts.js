@@ -11,14 +11,17 @@
     if (c.email) rows.push({k: 'email', v: c.email, href: 'mailto:' + c.email, open: '[write]'});
     if (c.github) rows.push({k: 'github', v: c.github, href: 'https://' + c.github, open: '[open]'});
     if (c.vk) rows.push({k: 'vk', v: c.vk, href: 'https://' + c.vk, open: '[open]'});
-    if (c.discord) rows.push({k: 'discord', v: c.discord, href: '', open: ''});
+    if (c.discord) rows.push({k: 'discord', v: c.discord, href: c.discordUrl || '', open: ''});
 
-    $('contactRows').innerHTML = rows.map(r =>
-        '<div class="crow"><span class="ck">' + r.k + '</span><span class="cv">' + r.v + '</span>' +
-        '<span class="ca">' +
-        (r.href ? '<a class="lnk teal" href="' + r.href + '" target="_blank" rel="noopener">' + r.open + '</a>' : '') +
-        '<button class="lnk muted" data-copy="' + r.v + '">[copy]</button></span></div>'
-    ).join('');
+    $('contactRows').innerHTML = rows.map(r => {
+        const value = r.href
+            ? '<a class="cv" href="' + r.href + '" target="_blank" rel="noopener">' + r.v + '</a>'
+            : '<span class="cv cv-copy" data-copy="' + r.v + '" title="клик — скопировать">' + r.v + '</span>';
+        return '<div class="crow"><span class="ck">' + r.k + '</span>' + value +
+            '<span class="ca">' +
+            (r.href ? '<a class="lnk teal" href="' + r.href + '" target="_blank" rel="noopener">' + r.open + '</a>' : '') +
+            '<button class="lnk muted" data-copy="' + r.v + '">[copy]</button></span></div>';
+    }).join('');
 
     const n = rows.length;
     const word = n % 10 === 1 && n % 100 !== 11 ? 'канал' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'канала' : 'каналов');
