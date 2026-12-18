@@ -9,6 +9,9 @@
         open: '[open]'
     });
     if (c.email) rows.push({k: 'email', v: c.email, href: 'mailto:' + c.email, open: '[write]'});
+    if (c.phone) rows.push({
+        k: 'phone', v: c.phone, href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), open: '[call]'
+    });
     if (c.github) rows.push({k: 'github', v: c.github, href: 'https://' + c.github, open: '[open]'});
     if (c.vk) rows.push({k: 'vk', v: c.vk, href: 'https://' + c.vk, open: '[open]'});
     if (c.discord) rows.push({k: 'discord', v: c.discord, href: c.discordUrl || '', open: ''});
