@@ -314,8 +314,8 @@
     }
 
     function bar(pct) {
-        const n = Math.round(pct / 10);
-        return '█'.repeat(n) + '░'.repeat(10 - n);
+        const n = Math.round(pct / 100 * BAR_LEN);
+        return '█'.repeat(n) + '░'.repeat(BAR_LEN - n);
     }
 
     /* ── команды ── */
@@ -399,6 +399,9 @@
                 await beat(140);
                 if (CONTENT.contacts.telegram) kv('telegram', CONTENT.contacts.telegram, 'teal');
                 kv('github', CONTENT.contacts.github, 'teal');
+                await beat(140);
+                if (CONTENT.contacts.vk) kv('vk', CONTENT.contacts.vk, 'teal');
+                if (CONTENT.contacts.discord) kv('discord', CONTENT.contacts.discord, 'teal');
                 await beat(160);
                 kv('локация', CONTENT.job.location);
                 await beat(140);
@@ -414,7 +417,7 @@
             desc: 'скачать резюме', run: async () => {
                 await task('резюме', 1900, 'Export-Resume -Format txt', ['Сбор данных', 'Сборка документа', 'Запись файла']);
                 downloadResume();
-                print('vladimir_resume.txt — сохранён в загрузки', 't-ok');
+                print(CONTENT.resumeUrl.split('/').pop() + ' — сохранён в загрузки', 't-ok');
                 actions([['скачать ещё раз', () => downloadResume(), 'gold']]);
             }
         },

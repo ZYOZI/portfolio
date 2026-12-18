@@ -12,7 +12,8 @@
     </script>
     <title>秘密 — Vladimir</title>
     <meta name="description" content="Секретная страница портфолио">
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap"
@@ -56,8 +57,11 @@
     <div class="konami-grid">
 
         <div class="panel prank">
-            <div class="prank-h"><span class="kj">目</span> observers online</div>
-            <div class="eyes-row" id="eyesRow"></div>
+            <div class="prank-h"><span class="kj">禁</span> do_not_press</div>
+            <div class="danger-zone" id="dangerZone">
+                <button class="danger-btn" id="dangerBtn">[ не нажимать ]</button>
+                <span class="danger-count" id="dangerCount">pressed: 0</span>
+            </div>
         </div>
 
         <div class="panel prank">
@@ -75,11 +79,8 @@
         </div>
 
         <div class="panel prank">
-            <div class="prank-h"><span class="kj">禁</span> do_not_press</div>
-            <div class="danger-zone" id="dangerZone">
-                <button class="danger-btn" id="dangerBtn">[ не нажимать ]</button>
-                <span class="danger-count" id="dangerCount">pressed: 0</span>
-            </div>
+            <div class="prank-h"><span class="kj">目</span> observers online</div>
+            <div class="eyes-row" id="eyesRow"></div>
         </div>
 
     </div>
@@ -123,10 +124,10 @@
 
 <script src="js/content.js"></script>
 <script src="js/core.js"></script>
-<script src="js/konami.js"></script>
-<script src="js/terminal.js"></script>
-<script src="js/cat.js"></script>
 <script src="js/page-transitions.js"></script>
 <script src="js/transitions-wire.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/cat.js"></script>
+<script src="js/konami.js"></script>
 </body>
 </html>

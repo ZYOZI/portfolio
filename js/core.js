@@ -5,6 +5,9 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAGE = document.body.dataset.current || document.body.dataset.page;
 let baseTitle = document.title;
 
+/* длина ASCII-плашки процента: 20 клеток вместо 10 */
+const BAR_LEN = 20;
+
 function measure() {
     document.documentElement.style.setProperty('--hh', $('tabsbar').offsetHeight + 'px');
 }
@@ -55,28 +58,28 @@ async function copyText(t) {
 const barJobs = new Set();
 
 function animateBar(el, pct) {
-    const target = Math.max(0, Math.min(10, Math.round(pct / 10)));
+    const target = Math.max(0, Math.min(BAR_LEN, Math.round(pct / 100 * BAR_LEN)));
     if (el._t) {
         clearInterval(el._t);
         barJobs.delete(el._t);
         el._t = null;
     }
-    const done = '█'.repeat(target) + '░'.repeat(10 - target);
+    const done = '█'.repeat(target) + '░'.repeat(BAR_LEN - target);
     if (RM || target === 0) {
         el.textContent = done;
         return;
     }
     let cur = 0;
-    el.textContent = '░░░░░░░░░░';
+    el.textContent = '░'.repeat(BAR_LEN);
     el._t = setInterval(() => {
         cur++;
-        el.textContent = '█'.repeat(cur) + '░'.repeat(10 - cur);
+        el.textContent = '█'.repeat(cur) + '░'.repeat(BAR_LEN - cur);
         if (cur >= target) {
             clearInterval(el._t);
             barJobs.delete(el._t);
             el._t = null;
         }
-    }, 45);
+    }, 34);
     barJobs.add(el._t);
 }
 
@@ -120,8 +123,7 @@ if ($('coffeePre')) {
     if (!RM) setInterval(drawSteam, 450);
 }
 
-/* загрузка: полный прогон только первый раз за сессию.
-   Повторные входы между переходами не рисуют «CONNECTING» вообще. */
+/* загрузка: полный прогон только первый раз за сессию */
 const SEGS = 22;
 (function initBoot() {
     let skipped = false;
@@ -233,31 +235,16 @@ if (PAGE !== 'main') $('secind').hidden = true;
     wake();
 })();
 
-/* resume */
+/* резюме: скачиваем готовый PDF из assets */
 function downloadResume() {
-    const c = CONTENT, L = [];
-    L.push('='.repeat(46), '  ' + c.name.toUpperCase() + ' — ' + c.role.toUpperCase(), '='.repeat(46), '', 'КОНТАКТЫ');
-    if (c.contacts.telegram) L.push('  telegram : ' + c.contacts.telegram);
-    L.push('  email    : ' + c.contacts.email, '  github   : ' + c.contacts.github);
-    L.push('  локация  : ' + c.job.location, '  формат   : ' + c.job.format, '', 'ОПЫТ');
-    L.push('  ' + c.about.experience, '  ' + c.about.education, '', 'О СЕБЕ', '  ' + c.about.text, '', 'НАВЫКИ');
-    ['advanced', 'mid', 'basic'].forEach(lv => {
-        L.push('  [' + LEVELS[lv].ru + ']');
-        CONTENT.skillOrder.filter(id => CONTENT.skills[id].level === lv).forEach(id => {
-            const s = c.skills[id];
-            L.push('    ' + (s.label + ' ').padEnd(38, '.') + ' ' + s.pct + '%');
-        });
-    });
-    L.push('', 'ПРОЕКТЫ');
-    c.projects.forEach(p => L.push('  * ' + p.name + ' [' + p.status + ']', '    ' + p.desc, '    ' + p.stack.join(', '), '    ' + p.repo));
-    L.push('', 'СЕЙЧАС', '  ' + c.about.now, '', '— сгенерировано портфолио-терминалом ☕');
-    const blob = new Blob([L.join('\n')], {type: 'text/plain;charset=utf-8'});
+    const file = CONTENT.resumeUrl.split('/').pop();
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'vladimir_resume.txt';
+    a.href = CONTENT.resumeUrl;
+    a.download = file;
+    document.body.appendChild(a);
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast('[ok] резюме скачано');
+    a.remove();
+    toast('[ok] ' + file + ' — скачан');
 }
 
 if ($('dlResume')) $('dlResume').addEventListener('click', e => {
