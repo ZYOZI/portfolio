@@ -1,0 +1,30 @@
+VIEW-ONLY PORTFOLIO LICENSE / ЛИЦЕНЗИЯ «ТОЛЬКО ПРОСМОТР»
+Copyright (c) 2026 Vladimir Zolotov (Владимир Золотов) <vovcan283@gmail.com>
+All rights reserved. / Все права защищены.
+
+EN
+This repository is published exclusively as a portfolio piece.
+Permission is granted, free of charge, to any person obtaining a copy of
+this repository, to view and read the source code and assets, including
+for the purpose of evaluating the author's skills for hiring.
+The following are prohibited without the author's prior written
+permission: copying, cloning or redistributing the code or assets;
+using them in any other projects (commercial or non-commercial);
+modifying the code or creating derivative works; any commercial use;
+removing or altering copyright notices or license headers.
+THE CODE AND ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+Requests for permissions and commercial licensing: vovcan283@gmail.com
+
+RU
+Этот репозиторий опубликован исключительно как портфолио.
+Разрешается бесплатно просматривать и читать исходный код и ассеты,
+в том числе для оценки навыков автора при найме.
+Запрещается без предварительного письменного разрешения автора:
+копирование, клонирование и распространение кода или ассетов;
+использование их в любых других проектах (коммерческих и
+некоммерческих); изменение кода и создание производных произведений;
+любое коммерческое использование; удаление или изменение уведомлений
+об авторских правах и лицензионных заголовков.
+КОД И АССЕТЫ ПРЕДОСТАВЛЕНЫ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ.
+Запросы на использование и коммерческое лицензирование:
+vovcan283@gmail.com

@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Vladimir Zolotov. All rights reserved.
+ * View-only for evaluation (including hiring). No reuse, modification,
+ * redistribution or commercial use without prior written permission.
+ * See LICENSE in the repository root. Contact: vovcan283@gmail.com
+ */
 /* ═══ токены, CRT-оболочка, общие компоненты ═══ */
 :root {
     --bg0: #030c0c;
@@ -921,3 +927,13 @@ html.snap .snap-sec {
         animation: none
     }
 }
+
+/* лицензионная строка внизу страниц — еле видимая */
+.license-note{
+    position:relative;z-index:1;
+    width:min(1280px,calc(100% - 40px));margin:26px auto 52px;
+    text-align:center;font-size:10.5px;line-height:1.7;letter-spacing:.06em;
+    color:var(--muted);opacity:.38;
+}
+.license-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.license-note a:hover{color:var(--ph-dim);opacity:1}

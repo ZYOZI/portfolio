@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Vladimir Zolotov. All rights reserved.
+ * View-only for evaluation (including hiring). No reuse, modification,
+ * redistribution or commercial use without prior written permission.
+ * See LICENSE in the repository root. Contact: vovcan283@gmail.com
+ */
 /* ═══ общая механика всех страниц ═══ */
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -447,3 +453,13 @@ document.addEventListener('visibilitychange', () => {
 console.log('%c☕ portfolio.jar — запущен', 'color:#f2b63c;font-size:15px;font-weight:bold');
 console.log('%cpsst… ↑ ↑ ↓ ↓ ← → ← → B A', 'color:#5eead4');
 console.log('%c七転び八起き', 'color:#f2b63c;font-size:13px');
+
+/* лицензионная строка: еле заметная внизу каждой страницы */
+(function licenseNote(){
+    const d = document.createElement('div');
+    d.className = 'license-note';
+    d.innerHTML = '© 2026 Vladimir Zolotov. All rights reserved. ' +
+        'Код опубликован только для ознакомления; использование запрещено. ' +
+        '<a href="https://github.com/ZYOZI/portfolio/blob/master/LICENSE" target="_blank" rel="noopener">Лицензия</a>';
+    document.body.appendChild(d);
+})();
