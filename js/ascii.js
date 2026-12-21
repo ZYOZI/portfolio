@@ -30,9 +30,9 @@
      |      |]
      \      /
        ----
-        coffee.exe
-        brew.count++
-        productivity +10%`
+     coffee.exe
+     brew.count++
+     productivity +10%`
         },
         {
             id: 'duke', title: 'Duke.java', art: String.raw`
@@ -46,9 +46,9 @@
         /   \
        /     \
     Duke says:
-        hello, world
+    hello, world
     compile once,
-        run anywhere`
+    run anywhere`
         },
         {
             id: 'razor', title: 'Рэйзор · путь Тени', art: String.raw`
@@ -81,7 +81,7 @@
           \ /
            V
     Сонечка ♥
-     самый тёплый
+    самый тёплый
     коммит в репо`
         },
         {

@@ -94,27 +94,47 @@
         width: 100%
     }
 
-/* значения каналов — кликабельные */
-a.cv {
-    text-decoration: none;
-    border-bottom: 1px dashed var(--line2);
+    /* значения каналов — кликабельные */
+    a.cv {
+        text-decoration: none;
+        border-bottom: 1px dashed var(--line2);
+        transition: all .15s;
+    }
+
+    a.cv:hover {
+        color: var(--ph);
+        border-bottom-color: var(--ph);
+        text-shadow: 0 0 10px rgba(94, 234, 212, .4);
+    }
+
+    .cv-copy {
+        cursor: pointer;
+        border-bottom: 1px dashed transparent;
+        transition: all .15s;
+    }
+
+    .cv-copy:hover {
+        color: var(--ph);
+        border-bottom-color: var(--ph-dim);
+    }
+}
+
+/* значения-ссылки: тот же пунктир, что у ссылок в git log на About */
+.cv.cv-link {
+    color: var(--ph);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--ph-dim);
     transition: all .15s;
 }
 
-a.cv:hover {
-    color: var(--ph);
-    border-bottom-color: var(--ph);
-    text-shadow: 0 0 10px rgba(94, 234, 212, .4);
+.cv.cv-link:hover {
+    text-shadow: 0 0 10px rgba(94, 234, 212, .5);
+    text-decoration-color: var(--ph);
+    opacity: .92;
 }
 
-.cv-copy {
-    cursor: pointer;
-    border-bottom: 1px dashed transparent;
-    transition: all .15s;
-}
-
-.cv-copy:hover {
-    color: var(--ph);
-    border-bottom-color: var(--ph-dim);
-}
+.cv.cv-link:visited {
+    color: var(--ph)
 }

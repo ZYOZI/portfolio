@@ -167,13 +167,21 @@
                 <span class="nb-xp-lvl" id="nbVolLvl">70</span>
                 <input type="range" id="nbVol" min="0" max="100" value="70" aria-label="Громкость">
             </div>
-            <div class="nb-keys">1–9 — слот · Space — play/pause · M — mute · хоткеи работают, когда курсор над плеером</div>
+            <div class="nb-keys">
+                <span class="nb-k"><kbd>1–9</kbd> слот</span>
+                <span class="nb-k"><kbd>Space</kbd> play/pause</span>
+                <span class="nb-k"><kbd>M</kbd> mute</span>
+                <span class="nb-k nb-k-note">хоткеи активны, когда курсор над плеером</span>
+            </div>
 
             <svg width="0" height="0" style="position:absolute" aria-hidden="true">
                 <symbol id="nbHeart" viewBox="0 0 7 6">
-                    <rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/>
-                    <rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/>
-                    <rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/>
+                    <rect x="1" y="0" width="2" height="1"/>
+                    <rect x="4" y="0" width="2" height="1"/>
+                    <rect x="0" y="1" width="7" height="2"/>
+                    <rect x="1" y="3" width="5" height="1"/>
+                    <rect x="2" y="4" width="3" height="1"/>
+                    <rect x="3" y="5" width="1" height="1"/>
                 </symbol>
             </svg>
         </div>
@@ -191,12 +199,15 @@
             </div>
             <div class="ag-controls">
                 <button class="ag-btn" id="agPrev" title="Предыдущий арт (←)">◀ PREV</button>
-                <button class="ag-btn ag-like" id="agLike" aria-pressed="false" title="Лайк">♡ <span id="agLikeN">0</span></button>
+                <button class="ag-btn ag-like" id="agLike" aria-pressed="false" title="Лайк">♡ <span
+                        id="agLikeN">0</span></button>
                 <button class="ag-btn" id="agCopy" title="Скопировать ASCII в буфер">[ copy ]</button>
-                <button class="ag-btn ag-secret" id="agSecret" title="Секретный арт: 10 кликов или Konami-код">[ ? ] <span id="agSecretN">0</span>/10</button>
+                <button class="ag-btn ag-secret" id="agSecret" title="Секретный арт: 10 кликов или Konami-код">[ ? ]
+                    <span id="agSecretN">0</span>/10
+                </button>
                 <button class="ag-btn" id="agNext" title="Следующий арт (→)">NEXT ▶</button>
             </div>
-            <div class="ag-keys">← / → — листать (когда курсор над галереей) · клик по рамке — допечатать · секрет: 10 кликов по [ ? ] или Konami-код</div>
+            <div class="ag-keys">← / → — листать (когда курсор над галереей) · клик по рамке — допечатать</div>
         </div>
 
         <!-- Random Fact -->
@@ -233,29 +244,76 @@
             </div>
             <div class="rf-bar" id="rfBar" aria-hidden="true"></div>
             <div class="rf-log" id="rfLog" aria-label="История фактов"></div>
-            <div class="rf-keys">F — новый факт · C — копировать (когда курсор над карточкой) · редкие факты: шанс 5%</div>
+            <div class="rf-keys">F — новый факт · C — копировать (когда курсор над карточкой)</div>
         </div>
 
         <!-- Hacker Mode -->
         <div class="panel prank hm-panel" id="hmPanel">
             <div class="prank-h"><span class="kj">裏</span> hacker_mode.ko — переключатель реальности</div>
-            <div class="hm-row">
-                <button class="hm-btn" id="hmBtn">&gt; sudo enter_matrix</button>
-                <button class="hm-btn hm-mute" id="hmMute" aria-pressed="false" title="Звук терминала">SND ON</button>
+            <div class="hm-deck">
+                <div class="hm-left">
+                    <div class="hm-row">
+                        <button class="hm-btn" id="hmBtn">&gt; sudo enter_matrix</button>
+                        <button class="hm-btn hm-mute" id="hmMute" aria-pressed="false" title="Звук терминала">SND ON
+                        </button>
+                    </div>
+                    <div class="hm-status"><span id="hmState">status: idle</span><span id="hmTimer"></span></div>
+                    <div class="hm-bar"><i id="hmFill"></i></div>
+                    <div class="hm-secret">
+                        // видно только в hacker mode: ты настоящий хакер. напиши мне в telegram
+                        <a href="https://t.me/ZY0ZIK" target="_blank" rel="noopener">@ZY0ZIK</a>
+                        и скажи кодовое слово «Matrix».
+                    </div>
+                    <div class="hm-keys">3 активации подряд за 4 с — OVERDRIVE · Esc или &gt; exit — выход ·
+                        авто-возврат через 20 с
+                    </div>
+                    <div class="hm-quests">
+                        <div class="hm-q-h">// боевой журнал</div>
+                        <ul class="hm-q-list" id="hmQuests">
+                            <li data-q="enter"><span class="hm-q-box">[ ]</span>войти в matrix (sudo enter_matrix)</li>
+                            <li data-q="over"><span class="hm-q-box">[ ]</span>перегреть систему (OVERDRIVE ×3)</li>
+                            <li data-q="dump"><span class="hm-q-box">[ ]</span>слить секреты (dump secrets в режиме)
+                            </li>
+                            <li data-q="ping"><span class="hm-q-box">[ ]</span>найти Нео (ping neo)</li>
+                            <li data-q="exit"><span class="hm-q-box">[ ]</span>выйти живым (&gt; exit / Esc)</li>
+                        </ul>
+                        <div class="hm-q-sum" id="hmQuestSum">0/5 · новичок в сети</div>
+                    </div>
+                    <div class="hm-quote" id="hmQuote"></div>
+                </div>
+                <div class="hm-right">
+                    <div class="hm-mon">
+                        <div class="hm-mon-h">
+                            <span class="hm-led"></span><span class="hm-led"></span><span class="hm-led"></span>
+                            <span class="hm-mon-t">sys.monitor — tail -f /var/log/matrix</span>
+                        </div>
+                        <div class="hm-meters">
+                            <div class="hm-m"><span class="hm-m-k">cpu</span><span class="hm-m-bar"
+                                                                                   id="hmCpu"></span><span
+                                    class="hm-m-v" id="hmCpuV">0%</span></div>
+                            <div class="hm-m"><span class="hm-m-k">mem</span><span class="hm-m-bar"
+                                                                                   id="hmMem"></span><span
+                                    class="hm-m-v" id="hmMemV">0%</span></div>
+                            <div class="hm-m"><span class="hm-m-k">net</span><span class="hm-m-bar"
+                                                                                   id="hmNet"></span><span
+                                    class="hm-m-v" id="hmNetV">0%</span></div>
+                        </div>
+                        <div class="hm-feed" id="hmFeed"></div>
+                        <div class="hm-chips">
+                            <button class="hm-chip" data-act="scan">[ scan ports ]</button>
+                            <button class="hm-chip" data-act="trace">[ trace route ]</button>
+                            <button class="hm-chip" data-act="dump">[ dump secrets ]</button>
+                            <button class="hm-chip" data-act="ping">[ ping neo ]</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="hm-status"><span id="hmState">status: idle</span><span id="hmTimer"></span></div>
-            <div class="hm-bar"><i id="hmFill"></i></div>
-            <div class="hm-secret">
-                // видно только в hacker mode: ты настоящий хакер. напиши мне в telegram
-                <a href="https://t.me/ZY0ZIK" target="_blank" rel="noopener">@ZY0ZIK</a>
-                и скажи кодовое слово «Matrix».
-            </div>
-            <div class="hm-keys">3 активации подряд за 4 с — OVERDRIVE · Esc или &gt; exit — выход · авто-возврат через 20 с</div>
         </div>
 
         <!-- Гостевая книга -->
         <div class="guestbook-container">
-            <div class="gb-head"><span class="prompt">&gt; </span>guestbook.log <span class="muted">— оставить след в истории</span></div>
+            <div class="gb-head"><span class="prompt">&gt; </span>guestbook.log <span class="muted">— оставить след в истории</span>
+            </div>
             <form id="gbForm" class="gb-form" autocomplete="off">
                 <div class="gb-row">
                     <label class="gb-label" for="gbName">name/nick:</label>
@@ -263,7 +321,8 @@
                 </div>
                 <div class="gb-row">
                     <label class="gb-label" for="gbMsg">message:</label>
-                    <textarea id="gbMsg" class="gb-input gb-area" rows="3" maxlength="280" placeholder="до 280 символов · Ctrl+Enter — отправить"></textarea>
+                    <textarea id="gbMsg" class="gb-input gb-area" rows="3" maxlength="280"
+                              placeholder="до 280 символов · Ctrl+Enter — отправить"></textarea>
                 </div>
                 <div class="gb-foot">
                     <span id="gbChars" class="gb-chars">chars: 0/280</span>
@@ -271,9 +330,10 @@
                 </div>
                 <div id="gbStatus" class="gb-status">// rate limit: 1 entry / hour · slot free</div>
             </form>
-            <div class="gb-listhead"><span class="cm">$ tail -f guestbook.log</span><span id="gbTotal" class="gb-total">total_entries: 0</span></div>
+            <div class="gb-listhead"><span class="cm">$ tail -f guestbook.log</span><span id="gbTotal" class="gb-total">total_entries: 0</span>
+            </div>
             <div id="gbList" class="gb-list" role="log" aria-live="polite"></div>
-            <div class="gb-note">// без бэкенда: записи живут в этом браузере (localStorage) · общий эфир — Firebase/Supabase по желанию</div>
+            <div class="gb-note">// без бэкенда: записи живут в этом браузере (localStorage)</div>
         </div>
     </div>
     <div class="cm tiny konami-foot">静寂もまたインターフェース</div>
@@ -327,5 +387,6 @@
 <script src="js/randomfact.js"></script>
 <script src="js/hackermode.js"></script>
 <script src="js/guestbook.js"></script>
+<script src="js/hm-monitor.js"></script>
 </body>
 </html>
