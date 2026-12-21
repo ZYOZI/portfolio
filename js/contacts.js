@@ -1,9 +1,3 @@
-/*
- * Copyright (c) 2026 Vladimir Zolotov. All rights reserved.
- * View-only for evaluation (including hiring). No reuse, modification,
- * redistribution or commercial use without prior written permission.
- * See LICENSE in the repository root. Contact: vovcan283@gmail.com
- */
 /* ═══ contacts: каналы, условия работы, форма ═══ */
 (function () {
     const c = CONTENT.contacts;
@@ -12,24 +6,30 @@
         k: 'telegram',
         v: c.telegram,
         href: 'https://t.me/' + c.telegram.replace('@', ''),
+        ext: true,
         open: '[open]'
     });
-    if (c.email) rows.push({k: 'email', v: c.email, href: 'mailto:' + c.email, open: '[write]'});
+    if (c.email) rows.push({k: 'email', v: c.email, href: 'mailto:' + c.email, ext: false, open: '[write]'});
     if (c.phone) rows.push({
-        k: 'phone', v: c.phone, href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), open: '[call]'
+        k: 'phone',
+        v: c.phone,
+        href: '',
+        ext: false,
+        open: ''
     });
-    if (c.github) rows.push({k: 'github', v: c.github, href: 'https://' + c.github, open: '[open]'});
-    if (c.vk) rows.push({k: 'vk', v: c.vk, href: 'https://' + c.vk, open: '[open]'});
-    if (c.discord) rows.push({k: 'discord', v: c.discord, href: c.discordUrl || '', open: ''});
+    if (c.github) rows.push({k: 'github', v: c.github, href: 'https://' + c.github, ext: true, open: '[open]'});
+    if (c.vk) rows.push({k: 'vk', v: c.vk, href: 'https://' + c.vk, ext: true, open: '[open]'});
+    if (c.discord) rows.push({k: 'discord', v: c.discord, href: '', ext: false, open: ''});
 
     $('contactRows').innerHTML = rows.map(r => {
-        const value = r.href
-            ? '<a class="cv" href="' + r.href + '" target="_blank" rel="noopener">' + r.v + '</a>'
-            : '<span class="cv cv-copy" data-copy="' + r.v + '" title="клик — скопировать">' + r.v + '</span>';
-        return '<div class="crow"><span class="ck">' + r.k + '</span>' + value +
-            '<span class="ca">' +
-            (r.href ? '<a class="lnk teal" href="' + r.href + '" target="_blank" rel="noopener">' + r.open + '</a>' : '') +
-            '<button class="lnk muted" data-copy="' + r.v + '">[copy]</button></span></div>';
+        const val = r.href
+            ? '<a class="cv cv-link" href="' + r.href + '"' + (r.ext ? ' target="_blank" rel="noopener"' : '') + '>' + r.v + '</a>'
+            : '<span class="cv">' + r.v + '</span>';
+        const act = r.href
+            ? '<a class="lnk teal" href="' + r.href + '"' + (r.ext ? ' target="_blank" rel="noopener"' : '') + '>' + r.open + '</a>'
+            : '';
+        return '<div class="crow"><span class="ck">' + r.k + '</span>' + val +
+            '<span class="ca">' + act + '<button class="lnk muted" data-copy="' + r.v + '">[copy]</button></span></div>';
     }).join('');
 
     const n = rows.length;

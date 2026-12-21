@@ -353,3 +353,260 @@ html.hm-over .hm-rain {
         transition: none
     }
 }
+
+/* ═══ палуба: лево — управление, право — живой sys.monitor ═══ */
+.hm-deck {
+    display: grid;
+    grid-template-columns:minmax(280px, 5fr) minmax(300px, 7fr);
+    gap: 26px;
+    align-items: start
+}
+
+.hm-left {
+    display: flex;
+    flex-direction: column
+}
+
+.hm-mon {
+    border: 1px solid var(--line2);
+    border-radius: 10px;
+    background: rgba(2, 10, 10, .55);
+    padding: 14px 16px;
+    box-shadow: inset 0 0 26px rgba(0, 0, 0, .5);
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.hm-mon-h {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: .06em
+}
+
+.hm-mon-t {
+    margin-left: auto
+}
+
+.hm-led {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--ph-dim);
+    box-shadow: 0 0 6px rgba(94, 234, 212, .4);
+    animation: hmLed 2.4s steps(1) infinite;
+    flex: none
+}
+
+.hm-led:nth-child(2) {
+    animation-duration: 1.7s
+}
+
+.hm-led:nth-child(3) {
+    animation-duration: 3.1s
+}
+
+.hm-led.warn {
+    background: var(--amber);
+    box-shadow: 0 0 8px rgba(242, 182, 60, .6);
+    animation-duration: .6s
+}
+
+@keyframes hmLed {
+    0%, 60% {
+        opacity: 1
+    }
+    61%, 100% {
+        opacity: .25
+    }
+}
+
+.hm-m {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 12px
+}
+
+.hm-m-k {
+    color: var(--muted);
+    width: 3ch;
+    flex: none
+}
+
+.hm-m-bar {
+    color: var(--ph);
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(94, 234, 212, .35);
+    flex: 1;
+    white-space: pre;
+    overflow: hidden
+}
+
+.hm-m-v {
+    color: var(--soft);
+    width: 5ch;
+    text-align: right;
+    flex: none
+}
+
+.hm-feed {
+    margin: 10px 0;
+    height: 118px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ph-dim);
+}
+
+.hm-feed div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.hm-feed .t {
+    color: var(--muted);
+    margin-right: 8px
+}
+
+.hm-feed .hot {
+    color: var(--ph);
+    text-shadow: 0 0 8px rgba(94, 234, 212, .4)
+}
+
+.hm-feed .warn {
+    color: var(--amber)
+}
+
+.hm-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.hm-chip {
+    font-size: 11.5px;
+    color: var(--soft);
+    border: 1px solid var(--line2);
+    border-radius: 7px;
+    padding: 5px 11px;
+    transition: all .15s
+}
+
+.hm-chip:hover {
+    color: var(--ph);
+    border-color: var(--ph);
+    box-shadow: 0 0 10px rgba(94, 234, 212, .25)
+}
+
+html.hm-on .hm-feed {
+    color: var(--ph)
+}
+
+html.hm-on .hm-mon {
+    border-color: #00ff41;
+    box-shadow: 0 0 18px rgba(0, 255, 65, .15), inset 0 0 26px rgba(0, 20, 0, .6)
+}
+
+@media (max-width: 980px) {
+    .hm-deck {
+        grid-template-columns:1fr
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-led {
+        animation: none
+    }
+}
+
+/* боевой журнал + цитата заполняют левую колонку до низа */
+.hm-deck {
+    align-items: stretch
+}
+
+.hm-left {
+    height: 100%
+}
+
+.hm-quests {
+    margin-top: 18px
+}
+
+.hm-q-h {
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: .06em;
+    margin-bottom: 8px
+}
+
+.hm-q-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--soft)
+}
+
+.hm-q-list .hm-q-box {
+    color: var(--muted);
+    margin-right: 8px
+}
+
+.hm-q-list li.done {
+    color: var(--ph-dim)
+}
+
+.hm-q-list li.done .hm-q-box {
+    color: var(--green);
+    text-shadow: 0 0 8px rgba(141, 255, 158, .5)
+}
+
+.hm-q-sum {
+    margin-top: 9px;
+    font-size: 12px;
+    color: var(--amber)
+}
+
+.hm-q-sum.full {
+    color: var(--green);
+    text-shadow: 0 0 10px rgba(141, 255, 158, .5)
+}
+
+.hm-quote {
+    margin-top: auto;
+    padding-top: 16px;
+    min-height: 2.4em;
+    font-family: var(--jp);
+    font-size: 13px;
+    color: var(--ph-dim);
+    letter-spacing: .04em;
+}
+
+.hm-quote::after {
+    content: '▌';
+    animation: hmBlink 1.05s steps(1) infinite
+}
+
+@keyframes hmBlink {
+    0%, 55% {
+        opacity: 1
+    }
+    56%, 100% {
+        opacity: 0
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-quote::after {
+        animation: none
+    }
+}

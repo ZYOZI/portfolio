@@ -242,7 +242,8 @@
     animation: marq 55s linear infinite
 }
 
-.marquee:hover .mtrack, .marquee:focus-within .mtrack {
+.marquee:hover .mtrack,
+.marquee:has(.pill:focus-visible) .mtrack {
     animation-play-state: paused
 }
 

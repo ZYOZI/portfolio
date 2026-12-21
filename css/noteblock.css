@@ -315,16 +315,17 @@
     text-shadow: 0 0 6px rgba(0, 255, 0, .6), 1px 1px 0 #000
 }
 
-.nb-xp input {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 100%;
-    height: 10px;
-    background: linear-gradient(90deg, #00cc00 var(--val, 70%), #101c10 var(--val, 70%));
-    border: 2px solid #000;
-    box-shadow: inset 0 0 0 1px #234023;
-    cursor: pointer;
-    display: block
+.nb-xp input{
+    --val:70%;
+    appearance:none;
+    -webkit-appearance:none;
+    width:100%;
+    height:10px;
+    background:linear-gradient(90deg,#00cc00 var(--val),#101c10 var(--val));
+    border:2px solid #000;
+    box-shadow:inset 0 0 1px #234023;
+    cursor:pointer;
+    display:block;
 }
 
 .nb-xp input::-webkit-slider-thumb {
@@ -421,5 +422,68 @@
 
     .nb-block {
         transform: none !important
+    }
+}
+
+/* читаемая строка хоткеев: моноширинный 12px, светлее, клавиши-чипы, перенос целыми блоками */
+.nb-keys {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 14px;
+    text-align: center;
+    font-family: "JetBrains Mono", "Cascadia Code", monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--soft);
+    letter-spacing: 0;
+}
+
+.nb-k {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap
+}
+
+.nb-k kbd {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ph);
+    background: rgba(6, 22, 21, .9);
+    border: 1px solid var(--line2);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 8px;
+    text-shadow: 0 0 6px rgba(94, 234, 212, .4);
+}
+
+.nb-k-note {
+    color: var(--muted);
+    font-size: 11.5px
+}
+
+/* заодно поднимаем читаемость мелкого текста плеера */
+.nb-slot-dur {
+    font-size: 10.5px;
+    color: var(--muted)
+}
+
+.nb-chat {
+    font-size: 12px;
+    line-height: 1.6
+}
+
+.nb-xp-lvl {
+    font-size: 12.5px
+}
+
+@media (max-width: 980px) {
+    .nb-keys {
+        font-size: 11.5px;
+        gap: 6px 12px
     }
 }
