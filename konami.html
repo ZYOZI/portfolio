@@ -27,6 +27,12 @@
     <link rel="stylesheet" href="css/terminal.css">
     <link rel="stylesheet" href="css/fx.css">
     <link rel="stylesheet" href="css/page-transitions.css">
+    <link rel="stylesheet" href="css/snake.css">
+    <link rel="stylesheet" href="css/noteblock.css">
+    <link rel="stylesheet" href="css/ascii.css">
+    <link rel="stylesheet" href="css/randomfact.css">
+    <link rel="stylesheet" href="css/hackermode.css">
+    <link rel="stylesheet" href="css/guestbook.css">
 </head>
 <body data-current="konami">
 
@@ -60,6 +66,7 @@
             class="jp-label">秘密</span> · сюда не надо</span></h1>
     <div class="konami-grid">
 
+        <!-- Кнопка не нажимай -->
         <div class="panel prank">
             <div class="prank-h"><span class="kj">禁</span> do_not_press</div>
             <div class="danger-zone" id="dangerZone">
@@ -68,6 +75,7 @@
             </div>
         </div>
 
+        <!-- Гифка с варфрейм -->
         <div class="panel prank">
             <div class="prank-h"><span class="kj">蓮</span> warframe.mem — обожаю куллерво!</div>
             <div class="wf-frame">
@@ -75,6 +83,7 @@
             </div>
         </div>
 
+        <!-- Цитаты -->
         <div class="panel prank">
             <div class="prank-h"><span class="kj">声</span> stdout</div>
             <div class="typer-line"><span class="teal">&gt; </span><span id="typerText"></span><span
@@ -82,11 +91,190 @@
             <button class="cake-btn" id="cakeBtn">[ 🍰 take the cake ]</button>
         </div>
 
+        <!-- Глазки -->
         <div class="panel prank">
             <div class="prank-h"><span class="kj">目</span> observers online</div>
             <div class="eyes-row" id="eyesRow"></div>
         </div>
 
+        <!-- Мини-игра Змейка -->
+        <div class="panel prank snake-panel">
+            <div class="prank-h"><span class="kj">蛇</span> snake.exe — запустить? [Y/N]</div>
+            <div class="snake-screen" id="snakeScreen">
+                <canvas id="snakeCanvas" width="400" height="400" aria-label="Поле змейки 20 на 20"></canvas>
+                <div class="snake-scan" aria-hidden="true"></div>
+                <div class="snake-overlay" id="snakeOverlay">
+                    <div class="snake-start" id="snakeStartBox">
+                        <div class="snake-title">SNAKE.EXE</div>
+                        <div class="snake-sub">Java Developer Edition · 20×20 · WASD</div>
+                        <button class="snake-btn" id="snakeStartBtn">[ НАЧАТЬ ИГРУ ]</button>
+                    </div>
+                    <div class="snake-over" id="snakeOverBox" hidden>
+                        <pre class="snake-trace" id="snakeTrace"></pre>
+                        <div class="snake-over-score" id="snakeOverScore"></div>
+                        <button class="snake-btn" id="snakeRestartBtn">[ ЗАПУСТИТЬ СНОВА ]</button>
+                    </div>
+                    <div class="snake-pause" id="snakePauseBox" hidden>// paused · Space — продолжить</div>
+                </div>
+            </div>
+            <div class="snake-hud">
+                <span class="snake-score" id="snakeScore">score: 0 | bugs_fixed: 0</span>
+                <span class="snake-best" id="snakeBest">best_score: 0</span>
+            </div>
+            <div class="snake-keys">WASD / ЦФЫВ — движение · Space — пауза · R — рестарт</div>
+        </div>
+
+        <!-- NoteBlock Player -->
+        <div class="panel prank nb-panel" id="nbPanel" tabindex="0">
+            <div class="prank-h"><span class="kj">音</span> noteblock.player v1.0 — Minecraft CRT Edition</div>
+
+            <div class="nb-stage" id="nbStage">
+                <div class="nb-notes" id="nbNotes" aria-hidden="true"></div>
+                <svg class="nb-block" id="nbBlock" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="0" y="0" width="16" height="16" fill="#3a2412"/>
+                    <rect x="1" y="1" width="14" height="14" fill="#6b4a2b"/>
+                    <rect x="1" y="1" width="14" height="2" fill="#8a6134"/>
+                    <rect x="1" y="13" width="14" height="2" fill="#4a3018"/>
+                    <rect x="3" y="4" width="10" height="8" fill="#5a3d22"/>
+                    <rect x="5" y="6" width="6" height="4" fill="#2e1c0c"/>
+                    <rect x="6" y="7" width="4" height="2" fill="#8a6134"/>
+                    <rect x="2" y="2" width="2" height="2" fill="#9a7140"/>
+                    <rect x="12" y="2" width="2" height="2" fill="#9a7140"/>
+                    <rect x="2" y="12" width="2" height="2" fill="#2e1c0c"/>
+                    <rect x="12" y="12" width="2" height="2" fill="#2e1c0c"/>
+                </svg>
+            </div>
+
+            <div class="nb-inv">
+                <div class="nb-grid" id="nbGrid"></div>
+            </div>
+
+            <div class="nb-chat" id="nbChat" aria-live="polite"></div>
+
+            <div class="nb-hearts" id="nbHearts" aria-hidden="true"></div>
+            <div class="nb-time"><span id="nbCur">0:00</span><span id="nbDur">0:00</span></div>
+
+            <div class="nb-controls">
+                <button class="nb-btn" id="nbPrev" title="Предыдущий трек">◀</button>
+                <button class="nb-btn nb-play" id="nbPlay" title="Play / Pause">
+                    <span class="nb-ico" id="nbPlayIco"></span><span id="nbPlayTxt">PLAY</span>
+                </button>
+                <button class="nb-btn" id="nbNext" title="Следующий трек">▶</button>
+                <button class="nb-btn nb-mute" id="nbMute" title="Mute (M)">SND</button>
+            </div>
+
+            <div class="nb-xp">
+                <span class="nb-xp-lvl" id="nbVolLvl">70</span>
+                <input type="range" id="nbVol" min="0" max="100" value="70" aria-label="Громкость">
+            </div>
+            <div class="nb-keys">1–9 — слот · Space — play/pause · M — mute · хоткеи работают, когда курсор над плеером</div>
+
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                <symbol id="nbHeart" viewBox="0 0 7 6">
+                    <rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/>
+                    <rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/>
+                    <rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/>
+                </symbol>
+            </svg>
+        </div>
+
+        <!-- ASCII-галерея -->
+        <div class="panel prank ag-panel" id="agPanel" tabindex="0">
+            <div class="prank-h"><span class="kj">画</span> ascii_gallery.bin — коллекция цифрового искусства</div>
+            <div class="ag-frame" id="agFrame" title="Клик — допечатать мгновенно">
+                <pre class="ag-art" id="agArt"></pre>
+                <div class="ag-scan" aria-hidden="true"></div>
+            </div>
+            <div class="ag-meta">
+                <span class="ag-title" id="agTitle">[1/7] …</span>
+                <span class="ag-views" id="agViews">views: 0</span>
+            </div>
+            <div class="ag-controls">
+                <button class="ag-btn" id="agPrev" title="Предыдущий арт (←)">◀ PREV</button>
+                <button class="ag-btn ag-like" id="agLike" aria-pressed="false" title="Лайк">♡ <span id="agLikeN">0</span></button>
+                <button class="ag-btn" id="agCopy" title="Скопировать ASCII в буфер">[ copy ]</button>
+                <button class="ag-btn ag-secret" id="agSecret" title="Секретный арт: 10 кликов или Konami-код">[ ? ] <span id="agSecretN">0</span>/10</button>
+                <button class="ag-btn" id="agNext" title="Следующий арт (→)">NEXT ▶</button>
+            </div>
+            <div class="ag-keys">← / → — листать (когда курсор над галереей) · клик по рамке — допечатать · секрет: 10 кликов по [ ? ] или Konami-код</div>
+        </div>
+
+        <!-- Random Fact -->
+        <div class="panel prank rf-panel" id="rfPanel" tabindex="0">
+            <div class="prank-h"><span class="kj">運</span> random_fact.sh — загрузить случайный факт</div>
+            <div class="rf-cmd" id="rfCmd">$ random_fact.sh --idle</div>
+            <div class="rf-card" id="rfCard" data-cat="idle" title="Клик — допечатать мгновенно">
+                <div class="rf-scan" aria-hidden="true"></div>
+                <div class="rf-head">
+                    <span class="rf-num" id="rfNum">FACT #--</span>
+                    <span class="rf-cat" id="rfCat">awaiting</span>
+                </div>
+                <pre class="rf-text" id="rfText">&gt; awaiting input…
+                    &gt; нажми [ УЗНАТЬ ФАКТ ]</pre>
+                <div class="rf-cred" id="rfCred" hidden>
+                    <span class="rf-cred-label">достоверность:</span>
+                    <span class="rf-meter" id="rfMeter"></span>
+                    <span class="rf-cred-val" id="rfCredVal"></span>
+                </div>
+            </div>
+            <div class="rf-actions">
+                <button class="rf-btn rf-primary" id="rfGen">[ УЗНАТЬ ФАКТ ]</button>
+                <button class="rf-btn" id="rfShare" disabled>[ поделиться ]</button>
+            </div>
+            <div class="rf-filters" id="rfFilters" role="group" aria-label="Категории фактов">
+                <button class="rf-chip on" data-f="all">все</button>
+                <button class="rf-chip" data-f="personal">♥ личные</button>
+                <button class="rf-chip" data-f="tech">⚙ технические</button>
+                <button class="rf-chip" data-f="absurd">✦ абсурдные</button>
+            </div>
+            <div class="rf-count">
+                <span id="rfCount">Вы узнали 0 из 30 фактов</span>
+                <span class="rf-rarecount" id="rfRareCount">редких: 0/4</span>
+            </div>
+            <div class="rf-bar" id="rfBar" aria-hidden="true"></div>
+            <div class="rf-log" id="rfLog" aria-label="История фактов"></div>
+            <div class="rf-keys">F — новый факт · C — копировать (когда курсор над карточкой) · редкие факты: шанс 5%</div>
+        </div>
+
+        <!-- Hacker Mode -->
+        <div class="panel prank hm-panel" id="hmPanel">
+            <div class="prank-h"><span class="kj">裏</span> hacker_mode.ko — переключатель реальности</div>
+            <div class="hm-row">
+                <button class="hm-btn" id="hmBtn">&gt; sudo enter_matrix</button>
+                <button class="hm-btn hm-mute" id="hmMute" aria-pressed="false" title="Звук терминала">SND ON</button>
+            </div>
+            <div class="hm-status"><span id="hmState">status: idle</span><span id="hmTimer"></span></div>
+            <div class="hm-bar"><i id="hmFill"></i></div>
+            <div class="hm-secret">
+                // видно только в hacker mode: ты настоящий хакер. напиши мне в telegram
+                <a href="https://t.me/ZY0ZIK" target="_blank" rel="noopener">@ZY0ZIK</a>
+                и скажи кодовое слово «Matrix».
+            </div>
+            <div class="hm-keys">3 активации подряд за 4 с — OVERDRIVE · Esc или &gt; exit — выход · авто-возврат через 20 с</div>
+        </div>
+
+        <!-- Гостевая книга -->
+        <div class="guestbook-container">
+            <div class="gb-head"><span class="prompt">&gt; </span>guestbook.log <span class="muted">— оставить след в истории</span></div>
+            <form id="gbForm" class="gb-form" autocomplete="off">
+                <div class="gb-row">
+                    <label class="gb-label" for="gbName">name/nick:</label>
+                    <input id="gbName" class="gb-input" type="text" maxlength="24" placeholder="пусто → Anonymous_XXXX">
+                </div>
+                <div class="gb-row">
+                    <label class="gb-label" for="gbMsg">message:</label>
+                    <textarea id="gbMsg" class="gb-input gb-area" rows="3" maxlength="280" placeholder="до 280 символов · Ctrl+Enter — отправить"></textarea>
+                </div>
+                <div class="gb-foot">
+                    <span id="gbChars" class="gb-chars">chars: 0/280</span>
+                    <button id="gbSubmit" class="gb-submit" type="submit" title="ОТПРАВИТЬ">&gt; submit</button>
+                </div>
+                <div id="gbStatus" class="gb-status">// rate limit: 1 entry / hour · slot free</div>
+            </form>
+            <div class="gb-listhead"><span class="cm">$ tail -f guestbook.log</span><span id="gbTotal" class="gb-total">total_entries: 0</span></div>
+            <div id="gbList" class="gb-list" role="log" aria-live="polite"></div>
+            <div class="gb-note">// без бэкенда: записи живут в этом браузере (localStorage) · общий эфир — Firebase/Supabase по желанию</div>
+        </div>
     </div>
     <div class="cm tiny konami-foot">静寂もまたインターフェース</div>
     <div class="panel footer-panel">
@@ -133,5 +321,11 @@
 <script src="js/terminal.js"></script>
 <script src="js/cat.js"></script>
 <script src="js/konami.js"></script>
+<script src="js/snake.js"></script>
+<script src="js/noteblock.js"></script>
+<script src="js/ascii.js"></script>
+<script src="js/randomfact.js"></script>
+<script src="js/hackermode.js"></script>
+<script src="js/guestbook.js"></script>
 </body>
 </html>
