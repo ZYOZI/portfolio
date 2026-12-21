@@ -207,3 +207,72 @@
         animation: none
     }
 }
+
+/* фиксированные равные треки: контент больше не распирает колонки */
+.konami-grid {
+    grid-template-columns:repeat(2, minmax(0, 1fr))
+}
+
+.konami-grid > .panel {
+    min-width: 0
+}
+
+@media (max-width: 980px) {
+    .konami-grid {
+        grid-template-columns:minmax(0, 1fr)
+    }
+}
+
+/* ═══ свап: ascii_gallery.bin ↔ snake.exe ═══
+   DOM-порядок: 1 danger, 2 warframe, 3 stdout, 4 observers,
+   5 snake, 6 noteblock, 7 ascii, 8 random_fact.
+   Визуальный порядок после order: ascii|noteblock, затем snake|random_fact. */
+.konami-grid > .panel:nth-child(1) {
+    order: 1
+}
+
+.konami-grid > .panel:nth-child(2) {
+    order: 2
+}
+
+.konami-grid > .panel:nth-child(3) {
+    order: 3
+}
+
+.konami-grid > .panel:nth-child(4) {
+    order: 4
+}
+
+.konami-grid > .panel:nth-child(5) {
+    order: 5
+}
+
+.konami-grid > .panel:nth-child(6) {
+    order: 7
+}
+
+.konami-grid > .panel:nth-child(7) {
+    order: 6
+}
+
+.konami-grid > .panel:nth-child(8) {
+    order: 8
+}
+
+.konami-grid > .panel:nth-child(9) {
+    order: 9
+}
+
+.konami-grid > .panel:nth-child(10) {
+    order: 10
+}
+
+/* змейка в более высокой строке центрируется по вертикали, а не липнет к верху */
+.snake-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+/* порядок внутри konami-grid: сначала четыре prank-панели, потом змейка, потом гостевая */
+.snake-container{order:90}
+.guestbook-container{order:91}

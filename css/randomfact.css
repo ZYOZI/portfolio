@@ -1,0 +1,482 @@
+/* ═══ random_fact.sh — RPG-карточка персонажа в CRT-рамке ═══ */
+.ag-panel {
+    grid-column: auto
+}
+
+.rf-panel {
+    padding: 28px 30px 22px;
+    margin: 0;
+    outline: none;
+    display: flex;
+    flex-direction: column
+}
+
+.rf-panel:focus-visible {
+    box-shadow: 0 0 0 2px var(--ph), 0 0 22px rgba(94, 234, 212, .25)
+}
+
+.rf-cmd {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 2px 10px;
+    letter-spacing: .04em
+}
+
+.rf-card {
+    --rf-acc: var(--ph);
+    position: relative;
+    overflow: hidden;
+    min-height: 210px;
+    cursor: pointer;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--rf-acc) 7%, #020a0a), #020a0a 55%);
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    padding: 18px 20px 16px;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--rf-acc) 16%, transparent), inset 0 0 40px rgba(0, 0, 0, .6);
+    transition: box-shadow .3s;
+}
+
+.rf-card[data-cat="personal"] {
+    --rf-acc: var(--magenta)
+}
+
+.rf-card[data-cat="tech"] {
+    --rf-acc: var(--blue)
+}
+
+.rf-card[data-cat="absurd"] {
+    --rf-acc: var(--violet)
+}
+
+.rf-card[data-cat="rare"] {
+    --rf-acc: var(--amber)
+}
+
+.rf-card::before, .rf-card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border: 2px solid var(--rf-acc);
+    opacity: .8;
+}
+
+.rf-card::before {
+    top: 6px;
+    left: 6px;
+    border-right: none;
+    border-bottom: none
+}
+
+.rf-card::after {
+    bottom: 6px;
+    right: 6px;
+    border-left: none;
+    border-top: none
+}
+
+.rf-scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .4;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .24) 0 1px, transparent 1px 3px)
+}
+
+.rf-card.rf-rare {
+    animation: rfRare .55s steps(2, end)
+}
+
+@keyframes rfRare {
+    0% {
+        transform: translate(0);
+        filter: none
+    }
+    20% {
+        transform: translate(-3px, 2px);
+        filter: hue-rotate(35deg) brightness(1.4)
+    }
+    45% {
+        transform: translate(3px, -2px);
+        filter: hue-rotate(-40deg) saturate(1.8)
+    }
+    70% {
+        transform: translate(-2px, -1px);
+        filter: brightness(1.6)
+    }
+    100% {
+        transform: translate(0);
+        filter: none
+    }
+}
+
+.rf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px
+}
+
+.rf-num {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .14em;
+    color: var(--rf-acc);
+    text-shadow: 0 0 12px color-mix(in srgb, var(--rf-acc) 60%, transparent)
+}
+
+.rf-cat {
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--rf-acc);
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 3px 9px;
+    text-transform: uppercase
+}
+
+.rf-text {
+    margin: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--paper);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 96px
+}
+
+.rf-card[data-cat="idle"] .rf-text {
+    color: var(--muted)
+}
+
+.rf-text::after {
+    content: "█";
+    color: var(--rf-acc);
+    animation: rfBlink 1.05s steps(1) infinite
+}
+
+@keyframes rfBlink {
+    0%, 55% {
+        opacity: 1
+    }
+    56%, 100% {
+        opacity: 0
+    }
+}
+
+.rf-cred {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex-wrap: wrap
+}
+
+.rf-meter {
+    display: inline-flex;
+    gap: 2px
+}
+
+.rf-meter i {
+    width: 9px;
+    height: 10px;
+    background: var(--line);
+    border-radius: 2px
+}
+
+.rf-meter i.on {
+    background: var(--rf-acc);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--rf-acc) 60%, transparent)
+}
+
+.rf-cred-val {
+    font-weight: 700
+}
+
+.rf-cred-val.hi {
+    color: var(--green)
+}
+
+.rf-cred-val.mid {
+    color: var(--amber)
+}
+
+.rf-cred-val.lo {
+    color: var(--magenta)
+}
+
+.rf-actions {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0 10px;
+    flex-wrap: wrap
+}
+
+.rf-btn {
+    font-size: 13px;
+    color: var(--soft);
+    background: rgba(6, 22, 21, .8);
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    padding: 9px 16px;
+    transition: all .15s
+}
+
+.rf-btn:hover:not(:disabled) {
+    color: var(--ph);
+    border-color: var(--ph);
+    box-shadow: 0 0 12px rgba(94, 234, 212, .25)
+}
+
+.rf-btn:disabled {
+    opacity: .45;
+    cursor: default
+}
+
+.rf-primary {
+    flex: 1;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--ph);
+    border-color: var(--ph-dim);
+    background: #020a0a;
+    text-shadow: 0 0 10px rgba(94, 234, 212, .5)
+}
+
+.rf-primary:hover {
+    background: var(--ph);
+    color: #020a0a;
+    text-shadow: none;
+    box-shadow: 0 0 20px rgba(94, 234, 212, .5)
+}
+
+.rf-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px
+}
+
+.rf-chip {
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 11px;
+    transition: all .15s
+}
+
+.rf-chip:hover {
+    color: var(--soft);
+    border-color: var(--line2)
+}
+
+.rf-chip.on {
+    color: var(--ph);
+    border-color: var(--ph);
+    box-shadow: 0 0 10px rgba(94, 234, 212, .2)
+}
+
+.rf-count {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--soft);
+    margin-bottom: 7px
+}
+
+.rf-rarecount {
+    color: var(--amber)
+}
+
+.rf-count .rf-collector {
+    color: var(--green);
+    text-shadow: 0 0 8px rgba(141, 255, 158, .5)
+}
+
+.rf-bar {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 12px
+}
+
+.rf-bar i {
+    flex: 1;
+    height: 7px;
+    background: var(--line);
+    border-radius: 2px;
+    transition: background .2s
+}
+
+.rf-bar i.on {
+    background: var(--ph);
+    box-shadow: 0 0 6px rgba(94, 234, 212, .5)
+}
+
+.rf-log {
+    max-height: 96px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(3, 12, 12, .55);
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+.rf-log::-webkit-scrollbar {
+    width: 8px
+}
+
+.rf-log::-webkit-scrollbar-track {
+    background: #031010
+}
+
+.rf-log::-webkit-scrollbar-thumb {
+    background: var(--ph-dim);
+    border: 2px solid #031010;
+    border-radius: 4px
+}
+
+.rf-log::-webkit-scrollbar-thumb:hover {
+    background: var(--ph)
+}
+
+.rf-log {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ph-dim) #031010
+}
+
+.rf-log-empty {
+    font-size: 11px;
+    color: var(--muted)
+}
+
+.rf-log button {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    text-align: left;
+    font-size: 11.5px;
+    color: var(--soft);
+    border-radius: 5px;
+    padding: 3px 6px;
+    transition: background .12s
+}
+
+.rf-log button:hover {
+    background: rgba(94, 234, 212, .08);
+    color: var(--paper)
+}
+
+.rf-log .n {
+    color: var(--ph);
+    font-weight: 700;
+    flex: none
+}
+
+.rf-log .g {
+    flex: none
+}
+
+.rf-log .t {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.rf-keys {
+    margin-top: 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .05em
+}
+
+@media (max-width: 980px) {
+    .rf-panel {
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    .rf-card {
+        min-height: 180px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rf-card.rf-rare {
+        animation: none
+    }
+
+    .rf-text::after {
+        animation: none
+    }
+}
+
+/* карточка факта постоянной высоты: строка сетки больше не прыгает */
+.rf-panel {
+    min-width: 0
+}
+
+.rf-card {
+    display: flex;
+    flex-direction: column;
+    height: 252px;
+    min-height: 252px
+}
+
+.rf-head {
+    flex: none
+}
+
+.rf-text {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 8px
+}
+
+.rf-text::-webkit-scrollbar {
+    width: 8px
+}
+
+.rf-text::-webkit-scrollbar-track {
+    background: #031010
+}
+
+.rf-text::-webkit-scrollbar-thumb {
+    background: var(--rf-acc);
+    border: 2px solid #031010;
+    border-radius: 4px
+}
+
+.rf-text::-webkit-scrollbar-thumb:hover {
+    filter: brightness(1.3)
+}
+
+.rf-text {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rf-acc) #031010
+}
+
+.rf-cred {
+    flex: none;
+    margin-top: 10px
+}
+
+.rf-log button .t {
+    min-width: 0
+}
+
+.rf-count {
+    min-height: 1.5em
+}

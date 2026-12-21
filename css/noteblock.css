@@ -1,0 +1,425 @@
+/* ═══ noteblock.player — Minecraft inventory × CRT phosphor ═══ */
+.snake-panel {
+    grid-column: auto
+}
+
+.nb-panel {
+    padding: 26px 26px 22px;
+    margin: 0;
+    outline: none;
+    --nb-green: #00ff00;
+    --nb-gray: #2d2d2d
+}
+
+.nb-panel:focus-visible {
+    box-shadow: 0 0 0 2px var(--nb-green), 0 0 22px rgba(0, 255, 0, .25)
+}
+
+.nb-panel .prank-h {
+    color: var(--nb-green);
+    text-shadow: 0 0 8px rgba(0, 255, 0, .45);
+    font-family: var(--jp);
+    letter-spacing: .06em
+}
+
+.nb-panel .prank-h .kj {
+    color: var(--nb-green)
+}
+
+.nb-stage {
+    position: relative;
+    height: 96px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 14px
+}
+
+.nb-notes {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none
+}
+
+.nb-note {
+    position: absolute;
+    font-family: var(--jp);
+    color: var(--nb-green);
+    text-shadow: 0 0 8px rgba(0, 255, 0, .7);
+    will-change: transform, opacity;
+    user-select: none
+}
+
+.nb-block {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 0, .28));
+    transform-origin: 50% 100%;
+    will-change: transform
+}
+
+.nb-panel.nb-hacked .nb-block {
+    filter: drop-shadow(0 0 18px rgba(0, 255, 0, .85))
+}
+
+.nb-panel.nb-hacked {
+    box-shadow: 0 0 26px rgba(0, 255, 0, .35), inset 0 0 30px rgba(0, 255, 0, .08);
+    border-color: var(--nb-green)
+}
+
+/* инвентарь: серая рамка с пиксельным бевелом */
+.nb-inv {
+    background: var(--nb-gray);
+    padding: 10px;
+    border: 3px solid;
+    border-color: #5a5a5a #141414 #141414 #5a5a5a;
+    box-shadow: 0 0 0 2px #000, 0 0 18px rgba(0, 255, 0, .12);
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto
+}
+
+.nb-grid {
+    display: grid;
+    grid-template-columns:repeat(3, 86px);
+    gap: 6px
+}
+
+.nb-slot {
+    position: relative;
+    background: #1b1b1b;
+    border: 2px solid;
+    border-color: #0d0d0d #4a4a4a #4a4a4a #0d0d0d;
+    padding: 6px 4px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: background .12s
+}
+
+.nb-slot:hover {
+    background: #262626
+}
+
+.nb-slot.sel {
+    border-color: #fff;
+    box-shadow: 0 0 0 1px #fff, 0 0 12px rgba(255, 255, 255, .35)
+}
+
+.nb-slot.empty {
+    cursor: default;
+    opacity: .55
+}
+
+.nb-slot svg {
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated
+}
+
+.nb-slot-name {
+    font-family: var(--jp);
+    font-size: 10.5px;
+    color: var(--nb-green);
+    text-shadow: 0 0 6px rgba(0, 255, 0, .5);
+    line-height: 1.2;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.nb-slot-dur {
+    font-family: var(--jp);
+    font-size: 9.5px;
+    color: #8f8f8f
+}
+
+.nb-slot-lock {
+    font-family: var(--jp);
+    font-size: 20px;
+    color: #555;
+    line-height: 34px
+}
+
+/* чат в стиле Minecraft */
+.nb-chat {
+    margin: 12px auto 0;
+    width: min(320px, 100%);
+    height: 96px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, .55);
+    border: 2px solid #141414;
+    padding: 6px 8px;
+    font-family: var(--jp);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #d8d8d8
+}
+
+.nb-chat::-webkit-scrollbar {
+    width: 8px
+}
+
+.nb-chat::-webkit-scrollbar-track {
+    background: #0d0d0d
+}
+
+.nb-chat::-webkit-scrollbar-thumb {
+    background: #00aa00;
+    border: 1px solid #003300
+}
+
+.nb-chat::-webkit-scrollbar-thumb:hover {
+    background: var(--nb-green)
+}
+
+.nb-chat {
+    scrollbar-width: thin;
+    scrollbar-color: #00aa00 #0d0d0d
+}
+
+.nb-chat .g {
+    color: var(--nb-green);
+    text-shadow: 0 0 6px rgba(0, 255, 0, .4)
+}
+
+.nb-chat .y {
+    color: #ffff55
+}
+
+.nb-chat .w {
+    color: #fff
+}
+
+/* HP-бар прогресса */
+.nb-hearts {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin: 12px 0 4px
+}
+
+.nb-h {
+    position: relative;
+    width: 16px;
+    height: 14px
+}
+
+.nb-h svg {
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 14px;
+    shape-rendering: crispEdges
+}
+
+.nb-h .e {
+    fill: #3a1414
+}
+
+.nb-h .f {
+    fill: #ff3b3b;
+    filter: drop-shadow(0 0 4px rgba(255, 60, 60, .6))
+}
+
+.nb-time {
+    display: flex;
+    justify-content: space-between;
+    width: min(220px, 100%);
+    margin: 0 auto;
+    font-family: var(--jp);
+    font-size: 11px;
+    color: var(--nb-green)
+}
+
+/* кнопки Minecraft UI */
+.nb-controls {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 12px 0 10px;
+    flex-wrap: wrap
+}
+
+.nb-btn {
+    font-family: var(--jp);
+    font-size: 12px;
+    color: #e8e8e8;
+    background: #6f6f6f;
+    border: 2px solid;
+    border-color: #a8a8a8 #2b2b2b #2b2b2b #a8a8a8;
+    box-shadow: 0 0 0 2px #000;
+    padding: 7px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: filter .1s
+}
+
+.nb-btn:hover {
+    filter: brightness(1.2);
+    color: #ffff55
+}
+
+.nb-btn:active {
+    border-color: #2b2b2b #a8a8a8 #a8a8a8 #2b2b2b
+}
+
+.nb-play {
+    background: #8a1f1f;
+    border-color: #c96a6a #3a0d0d #3a0d0d #c96a6a;
+    color: #fff;
+    min-width: 104px;
+    justify-content: center
+}
+
+.nb-play:hover {
+    color: #fff;
+    filter: brightness(1.25)
+}
+
+.nb-ico {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    image-rendering: pixelated
+}
+
+.nb-mute.muted {
+    background: #3a3a3a;
+    color: #8f8f8f
+}
+
+/* XP-бар громкости */
+.nb-xp {
+    position: relative;
+    width: min(260px, 100%);
+    margin: 0 auto
+}
+
+.nb-xp-lvl {
+    position: absolute;
+    left: 50%;
+    top: -15px;
+    transform: translateX(-50%);
+    font-family: var(--jp);
+    font-size: 12px;
+    color: #7dff5e;
+    text-shadow: 0 0 6px rgba(0, 255, 0, .6), 1px 1px 0 #000
+}
+
+.nb-xp input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(90deg, #00cc00 var(--val, 70%), #101c10 var(--val, 70%));
+    border: 2px solid #000;
+    box-shadow: inset 0 0 0 1px #234023;
+    cursor: pointer;
+    display: block
+}
+
+.nb-xp input::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px;
+    height: 18px;
+    background: #7dff5e;
+    border: 2px solid #003300;
+    box-shadow: 0 0 8px rgba(0, 255, 0, .7)
+}
+
+.nb-xp input::-moz-range-thumb {
+    width: 8px;
+    height: 16px;
+    border-radius: 0;
+    background: #7dff5e;
+    border: 2px solid #003300;
+    box-shadow: 0 0 8px rgba(0, 255, 0, .7)
+}
+
+.nb-xp input:focus-visible {
+    outline: 2px solid var(--nb-green);
+    outline-offset: 2px
+}
+
+.nb-keys {
+    margin-top: 12px;
+    text-align: center;
+    font-family: var(--jp);
+    font-size: 10px;
+    color: #7a7a7a;
+    letter-spacing: .04em
+}
+
+/* achievement в стиле Minecraft */
+.nb-adv {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 420;
+    width: 280px;
+    background: #2d2d2d;
+    border: 3px solid;
+    border-color: #5a5a5a #141414 #141414 #5a5a5a;
+    box-shadow: 0 0 0 2px #000, 0 8px 26px rgba(0, 0, 0, .6);
+    padding: 10px 12px;
+    font-family: var(--jp);
+    transform: translateX(320px);
+    transition: transform .45s cubic-bezier(.2, .9, .3, 1.1)
+}
+
+.nb-adv.on {
+    transform: translateX(0)
+}
+
+.nb-adv-t {
+    color: #ffff55;
+    font-size: 12px;
+    text-shadow: 1px 1px 0 #3f3f00;
+    margin-bottom: 6px
+}
+
+.nb-adv-b {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    font-size: 12px
+}
+
+.nb-adv-b svg {
+    width: 26px;
+    height: 26px;
+    image-rendering: pixelated;
+    flex: none
+}
+
+@media (max-width: 980px) {
+    .nb-panel {
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    .nb-grid {
+        grid-template-columns:repeat(3, minmax(64px, 86px))
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nb-adv {
+        transition: none
+    }
+
+    .nb-block {
+        transform: none !important
+    }
+}

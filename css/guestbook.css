@@ -1,0 +1,276 @@
+/*
+ * Copyright (c) 2026 Vladimir Zolotov. All rights reserved.
+ * View-only for evaluation (including hiring). No reuse, modification,
+ * redistribution or commercial use without prior written permission.
+ * See LICENSE in the repository root. Contact: vovcan283@gmail.com
+ */
+/* ═══ guestbook.log — ретро-гостевая в CRT-стиле ═══ */
+.guestbook-container {
+    grid-column: 1/-1;
+    padding: 32px 34px;
+    margin: 0;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: inset 0 0 40px rgba(94, 234, 212, .03), 0 0 0 1px rgba(0, 0, 0, .4);
+    backdrop-filter: blur(4px);
+}
+
+.gb-head {
+    font-size: 13.5px;
+    color: var(--ph-dim);
+    margin-bottom: 22px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    letter-spacing: .04em
+}
+
+.gb-head::before {
+    content: "記";
+    font-family: var(--jp);
+    font-size: 17px;
+    color: var(--ph)
+}
+
+.gb-head .prompt {
+    color: var(--paper)
+}
+
+.gb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%
+}
+
+.gb-row {
+    display: flex;
+    gap: 14px;
+    align-items: baseline
+}
+
+.gb-label {
+    flex: none;
+    width: 10ch;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.gb-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line2);
+    color: var(--paper);
+    font: inherit;
+    font-size: 14px;
+    padding: 6px 2px
+}
+
+.gb-input:focus {
+    outline: none;
+    border-bottom-color: var(--ph);
+    box-shadow: 0 8px 16px -12px rgba(94, 234, 212, .5)
+}
+
+.gb-input::placeholder {
+    color: var(--muted)
+}
+
+.gb-area {
+    resize: vertical;
+    min-height: 64px;
+    line-height: 1.7
+}
+
+.gb-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap
+}
+
+.gb-chars {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .06em
+}
+
+.gb-chars.warn {
+    color: var(--amber)
+}
+
+.gb-chars.danger {
+    color: var(--red)
+}
+
+.gb-submit {
+    margin-left: auto;
+    color: var(--ph);
+    background: rgba(6, 22, 21, .9);
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    padding: 10px 22px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    cursor: pointer;
+    transition: all .15s;
+    text-shadow: 0 0 8px rgba(94, 234, 212, .35);
+}
+
+.gb-submit:hover:not(:disabled) {
+    background: var(--ph);
+    color: #020a0a;
+    text-shadow: none;
+    box-shadow: 0 0 18px rgba(94, 234, 212, .4)
+}
+
+.gb-submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    color: var(--muted);
+    text-shadow: none
+}
+
+.gb-status {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .05em;
+    min-height: 1.4em
+}
+
+.gb-status.ok {
+    color: var(--green)
+}
+
+.gb-status.warn {
+    color: var(--amber)
+}
+
+.gb-status.err {
+    color: var(--red)
+}
+
+.gb-listhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0 10px;
+    font-size: 12.5px
+}
+
+.gb-total {
+    color: var(--amber);
+    text-shadow: 0 0 8px rgba(242, 182, 60, .35)
+}
+
+.gb-list {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 12px 14px;
+    background: rgba(3, 12, 12, .6);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.9;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ph-dim) rgba(3, 12, 12, .9);
+}
+
+.gb-list::-webkit-scrollbar {
+    width: 9px
+}
+
+.gb-list::-webkit-scrollbar-track {
+    background: rgba(3, 12, 12, .9)
+}
+
+.gb-list::-webkit-scrollbar-thumb {
+    background: var(--ph-dim);
+    border-radius: 5px;
+    border: 2px solid rgba(3, 12, 12, .9)
+}
+
+.gb-list::-webkit-scrollbar-thumb:hover {
+    background: var(--ph)
+}
+
+.gb-entry {
+    padding: 2px 0;
+    word-break: break-word
+}
+
+.gb-entry.new {
+    animation: gbIn .35s ease both
+}
+
+@keyframes gbIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+        background: rgba(94, 234, 212, .12)
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        background: transparent
+    }
+}
+
+.gb-ts {
+    color: var(--muted)
+}
+
+.gb-name {
+    font-weight: 700
+}
+
+.gb-name.named {
+    color: var(--ph)
+}
+
+.gb-name.anon {
+    color: var(--violet)
+}
+
+.gb-msg {
+    color: var(--soft)
+}
+
+.gb-note {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: .05em
+}
+
+@media (max-width: 600px) {
+    .guestbook-container {
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    .gb-row {
+        flex-direction: column;
+        gap: 6px
+    }
+
+    .gb-label {
+        width: auto
+    }
+
+    .gb-list {
+        font-size: 12.5px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gb-entry.new {
+        animation: none
+    }
+}

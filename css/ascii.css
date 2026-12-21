@@ -1,0 +1,197 @@
+/* ═══ ascii_gallery.bin — CRT-рамка, печать по символам, лайки и просмотры ═══ */
+.ag-panel {
+    grid-column: 1 / -1;
+    padding: 30px 34px 24px;
+    margin: 0;
+    outline: none
+}
+
+.ag-panel:focus-visible {
+    box-shadow: 0 0 0 2px var(--ph), 0 0 22px rgba(94, 234, 212, .25)
+}
+
+.ag-frame {
+    position: relative;
+    overflow: auto;
+    max-height: 420px;
+    background: #020a0a;
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    padding: 22px 26px;
+    cursor: pointer;
+    box-shadow: 0 0 26px rgba(94, 234, 212, .10), inset 0 0 46px rgba(0, 0, 0, .65);
+}
+
+.ag-frame::-webkit-scrollbar {
+    width: 9px;
+    height: 9px
+}
+
+.ag-frame::-webkit-scrollbar-track {
+    background: #031010
+}
+
+.ag-frame::-webkit-scrollbar-thumb {
+    background: var(--ph-dim);
+    border: 2px solid #031010;
+    border-radius: 5px
+}
+
+.ag-frame::-webkit-scrollbar-thumb:hover {
+    background: var(--ph)
+}
+
+.ag-frame {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ph-dim) #031010
+}
+
+.ag-scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .45;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .24) 0 1px, transparent 1px 3px);
+}
+
+.ag-art {
+    margin: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: var(--ph);
+    text-shadow: 0 0 8px rgba(94, 234, 212, .45);
+    white-space: pre;
+}
+
+.ag-art::after {
+    content: "█";
+    color: var(--ph);
+    animation: agBlink 1.05s steps(1) infinite
+}
+
+@keyframes agBlink {
+    0%, 55% {
+        opacity: 1
+    }
+    56%, 100% {
+        opacity: 0
+    }
+}
+
+.ag-art.ag-secret-art {
+    color: var(--amber);
+    text-shadow: 0 0 10px rgba(242, 182, 60, .55)
+}
+
+.ag-art.ag-secret-art::after {
+    color: var(--amber)
+}
+
+.ag-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 14px 2px 12px;
+    font-size: 13.5px
+}
+
+.ag-title {
+    color: var(--paper);
+    font-weight: 700;
+    letter-spacing: .04em
+}
+
+.ag-views {
+    color: var(--muted)
+}
+
+.ag-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center
+}
+
+.ag-btn {
+    font-size: 13px;
+    color: var(--soft);
+    background: rgba(6, 22, 21, .8);
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all .15s;
+}
+
+.ag-btn:hover {
+    color: var(--ph);
+    border-color: var(--ph);
+    box-shadow: 0 0 12px rgba(94, 234, 212, .25)
+}
+
+.ag-like[aria-pressed="true"] {
+    color: var(--red);
+    border-color: var(--red);
+    text-shadow: 0 0 10px rgba(255, 84, 112, .6)
+}
+
+.ag-secret {
+    color: var(--amber);
+    border-color: #6b4d12
+}
+
+.ag-secret:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+    box-shadow: 0 0 12px rgba(242, 182, 60, .3)
+}
+
+.ag-secret.done {
+    color: var(--green);
+    border-color: var(--green);
+    cursor: default
+}
+
+.ag-keys {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: .05em
+}
+
+@media (max-width: 980px) {
+    .ag-panel {
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    .ag-art {
+        font-size: 10px
+    }
+
+    .ag-frame {
+        padding: 16px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ag-art::after {
+        animation: none
+    }
+}
+
+/* галерея тянется по высоте строки, рамка скроллит внутри себя */
+.ag-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column
+}
+
+.ag-frame {
+    flex: 1;
+    height: auto;
+    min-height: 240px;
+    max-height: none
+}
