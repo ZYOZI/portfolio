@@ -254,6 +254,7 @@ const PHRASES = [
 /* ═══ треки noteblock.player: 9 пластинок, чиптюн-паттерны ═══
    lead/bass — ноты MIDI через запятую (0 = пауза), 32 шага;
    chords — 4 аккорда на такт; kick/snare/hat — позиции в 16-шаге. */
+const P = s => s.split(',').map(Number);
 const TRACKS = [
     {
         name: 'Zyozi.java',

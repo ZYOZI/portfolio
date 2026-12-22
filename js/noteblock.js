@@ -12,8 +12,7 @@
     const stage = $id('nbStage'), notesLayer = $id('nbNotes'), block = $id('nbBlock');
     const RM = window.RM === true;
 
-    const P = s => s.split(',').map(Number);
-    const TRACKS = CONTENT.tracks.map(t => ({ ...t, lead: P(t.lead), bass: P(t.bass) }));
+    const TRACKS = CONTENT.tracks;
     const SECRET = 5;
     let secretUnlocked = false, secretClicks = 0;
     try {
