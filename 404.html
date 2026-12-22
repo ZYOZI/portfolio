@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 Vladimir Zolotov. All rights reserved.
+  View-only for evaluation. No reuse without written permission. See LICENSE.
+-->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Vladimir</title>
+    <meta name="description" content="Страница не найдена">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/x-icon" href="/portfolio/assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DotGothic16&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/portfolio/css/base.css">
+    <link rel="stylesheet" href="/portfolio/css/fx.css">
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function (m, e, t, r, i, k, a) {
+            m[i] = m[i] || function () {
+                (m[i].a = m[i].a || []).push(arguments)
+            };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115271606', 'ym');
+
+        ym(115271606, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+    <noscript>
+        <div><img src="https://mc.yandex.ru/watch/115271606" style="position:absolute; left:-9999px;" alt=""/></div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+
+    <style>
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            padding: 40px 20px
+        }
+
+        .nf-card {
+            width: min(680px, 100%);
+            padding: 40px 44px;
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--line2);
+            border-radius: 14px;
+            box-shadow: 0 0 30px rgba(94, 234, 212, .08), inset 0 0 40px rgba(0, 0, 0, .5);
+        }
+
+        .nf-kicker {
+            font-size: 13px;
+            color: var(--ph-dim);
+            margin-bottom: 26px;
+            letter-spacing: .04em
+        }
+
+        .nf-kicker .kj {
+            font-family: var(--jp);
+            font-size: 17px;
+            color: var(--ph)
+        }
+
+        .nf-code {
+            font-size: clamp(44px, 9vw, 72px);
+            font-weight: 700;
+            color: var(--amber);
+            text-shadow: 0 0 22px rgba(242, 182, 60, .4);
+            margin: 0 0 6px
+        }
+
+        .nf-err {
+            color: var(--red);
+            font-size: 14px;
+            margin: 0 0 18px
+        }
+
+        .nf-err .ok {
+            color: var(--ph)
+        }
+
+        .nf-ascii {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--ph);
+            text-shadow: 0 0 8px rgba(94, 234, 212, .4);
+            margin: 0 0 22px
+        }
+
+        .nf-hint {
+            font-size: 13.5px;
+            color: var(--soft);
+            margin: 0 0 26px;
+            line-height: 1.7
+        }
+
+        .nf-hint b {
+            color: var(--paper)
+        }
+
+        .nf-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .nf-btn {
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            color: var(--ph);
+            background: #020a0a;
+            border: 1px solid var(--ph-dim);
+            border-radius: 8px;
+            padding: 11px 22px;
+            transition: all .15s;
+            text-shadow: 0 0 8px rgba(94, 234, 212, .4);
+        }
+
+        .nf-btn:hover {
+            background: var(--ph);
+            color: #020a0a;
+            text-shadow: none;
+            box-shadow: 0 0 18px rgba(94, 234, 212, .45)
+        }
+
+        .nf-btn.ghost {
+            color: var(--muted);
+            border-color: var(--line);
+            text-shadow: none;
+            font-weight: 400
+        }
+
+        .nf-btn.ghost:hover {
+            color: var(--soft);
+            border-color: var(--line2);
+            background: rgba(6, 22, 21, .9)
+        }
+
+        .nf-count {
+            margin-top: 22px;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: .05em
+        }
+
+        .nf-count .n {
+            color: var(--amber)
+        }
+    </style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<div class="nf-card">
+    <div class="nf-kicker"><span class="kj">迷</span> 404 / NOT FOUND</div>
+    <div class="nf-code">404</div>
+    <pre class="nf-err">$ cat <span id="nfPath">/???</span>
+cat: <span id="nfPath2">/???</span>: No such file or directory <span class="ok">[exit 1]</span></pre>
+    <pre class="nf-ascii">      .-''''-.
+     /  o  o  \      этот путь потерян
+     |    ^    |     в дебрях репозитория.
+     \  '.__.' /
+      '-.____.-'
+    git checkout main</pre>
+    <p class="nf-hint">Ссылка битая, страница удалена или ты печатал руками.
+        <b>Ни одна строка кода при этом не пострадала.</b></p>
+    <div class="nf-actions">
+        <a class="nf-btn" href="/portfolio/index.html">[ back to main ]</a>
+        <a class="nf-btn ghost" href="/portfolio/projects.html">projects</a>
+        <a class="nf-btn ghost" href="/portfolio/contacts.html">contacts</a>
+    </div>
+    <div class="nf-count" id="nfCount" hidden>записей об этом пути в твоём браузере: <span class="n">0</span></div>
+</div>
+
+<script>
+    (function () {
+        const path = location.pathname.replace('/portfolio', '') || '/';
+        document.getElementById('nfPath').textContent = path;
+        document.getElementById('nfPath2').textContent = path;
+        let lost = 0;
+        try {
+            lost = +(localStorage.getItem('v_404_' + path) || 0) + 1;
+            localStorage.setItem('v_404_' + path, String(lost));
+        } catch (e) {
+        }
+        if (lost > 1) {
+            const el = document.getElementById('nfCount');
+            el.hidden = false;
+            el.querySelector('.n').textContent = lost;
+            if (lost === 5) el.innerHTML += ' // упрямый. попробуй <a href="/portfolio/konami.html" style="color:var(--ph)">konami</a>';
+        }
+    })();
+</script>
+
+</body>
+</html>
